@@ -1,0 +1,185 @@
+/*
+	"Wo stehen Sie?" - fuenf Ausgangslagen zur Auswahl, daneben die Antwort.
+
+	Bewusst eine schlichte Liste: die fuenf Lagen sind Alternativen und keine
+	Abfolge. Alles Kastenwerk faellt weg, die Auswahl traegt allein die Schrift.
+	Markup in index.html, Logik in assets/js/ausgangslage.js.
+*/
+
+.al-panel {
+	background-color: #fff;
+}
+
+	.al-intro p {
+		max-width: 22rem;
+	}
+
+/* ---------- Die Auswahl ---------- */
+
+.al-choices {
+	flex: 0 0 auto;
+	width: 24rem;
+	padding: 7.75rem 3rem 2rem 0;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+}
+
+	/* Ueberschreibt die globalen Button-Regeln des Templates: Rahmen,
+	   Versalien, Laufweite, feste Hoehe und die erzwungene Textfarbe. */
+	.al-panel .al-option {
+		appearance: none;
+		-webkit-appearance: none;
+		position: relative;
+		display: block;
+		width: 100%;
+		height: auto;
+		margin: 0;
+		padding: 0.7rem 1rem 0.7rem 1.75rem;
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+		background: transparent;
+		color: #97948e !important;
+		font-family: "daxlight";
+		font-size: 1.05rem;
+		font-weight: 300;
+		letter-spacing: 0;
+		line-height: 1.45;
+		text-align: left;
+		text-transform: none;
+		white-space: normal;
+		cursor: pointer;
+		transition: color 0.2s ease, background-color 0.2s ease;
+	}
+
+		/* Marke der gewaehlten Zeile: ein kleines Quadrat im linken Freiraum.
+		   Es erscheint nur einmal, kann also keine Reihenfolge suggerieren. */
+		.al-panel .al-option::before {
+			content: '';
+			position: absolute;
+			left: 0.7rem;
+			top: 1.35rem;
+			width: 7px;
+			height: 7px;
+			background-color: #ff850d;
+			opacity: 0;
+			transform: scale(0.4);
+			transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+		}
+
+		.al-panel .al-option:hover {
+			box-shadow: none;
+			color: #57545c !important;
+		}
+
+		.al-panel .al-option.is-active {
+			color: #2e2b37 !important;
+			background-color: #fff4e8;   /* helles Logo-Orange, Text darauf 11:1 */
+			border-radius: 2px;
+			font-family: "daxbold";
+			font-weight: normal;
+		}
+
+			.al-panel .al-option.is-active::before {
+				opacity: 1;
+				transform: scale(1);
+			}
+
+		.al-panel .al-option:focus-visible {
+			outline: 2px solid #ff850d;
+			outline-offset: 3px;
+		}
+
+/* ---------- Die Antwort ---------- */
+
+.al-results {
+	flex: 0 0 auto;
+	width: 30rem;
+	padding: 7.75rem 3.5rem 2rem 0;
+}
+
+	.al-result h3.major {
+		font-size: 1.1rem;
+		margin-bottom: 1rem;
+	}
+
+	.al-result p {
+		margin-bottom: 1rem;
+	}
+
+	.al-step {
+		margin-bottom: 1.25rem;
+	}
+
+		.al-step strong {
+			font-family: "daxbold";
+			font-weight: normal;
+			color: #2e2b37;
+		}
+
+	/* Handlungsaufforderung: oeffnet die E-Mail mit dem Betreff der gewaehlten
+	   Ausgangslage, damit im Buero sofort klar ist, worum es geht. */
+	.al-cta {
+		display: inline-block;
+		margin: 0 0 1.25rem 0;
+		padding: 0.7rem 1.4rem;
+		border: 0;                      /* a traegt im Template eine punktierte Linie */
+		border-radius: 2px;
+		background-color: #ff850d;
+		color: #2e2b37;                 /* 5.7:1 auf Logo-Orange */
+		font-family: "daxbold";
+		font-size: 0.95rem;
+		transition: background-color 0.2s ease, transform 0.15s ease-out;
+	}
+
+		.al-cta:hover {
+			border: 0;
+			color: #2e2b37;
+			background-color: #ff9a3c;
+		}
+
+		.al-cta:active {
+			transform: scale(0.98);
+		}
+
+	.al-sia {
+		display: block;
+		font-size: 0.75rem;
+		color: #8a8884;
+	}
+
+/* Ohne JavaScript stehen alle Antworten untereinander. Mit JavaScript
+   (.al-ready) ist nur die gewaehlte sichtbar. */
+.al-ready .al-result {
+	display: none;
+}
+
+	.al-ready .al-result.is-active {
+		display: block;
+		animation: al-in 0.35s cubic-bezier(0.23, 1, 0.32, 1) both;
+	}
+
+@keyframes al-in {
+	from { opacity: 0; transform: translateY(6px); }
+	to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.al-ready .al-result.is-active { animation: none; }
+	.al-panel .al-option::before { transition: none; }
+
+}
+
+@media screen and (max-width: 736px) {
+
+	.al-intro p { max-width: none; }
+
+	.al-choices,
+	.al-results {
+		width: 100%;
+		padding: 0 1.75rem 1.5rem;
+	}
+
+}

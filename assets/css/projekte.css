@@ -1,0 +1,226 @@
+/* Projekte-Kacheln + Lightbox (siehe assets/js/projekte.js) */
+
+/* Einleitung: gepunktetes Muster wie beim Team und auf der Karte. */
+.pj-intro {
+	background-image: url("../../images/dotted.png");
+}
+
+	.pj-intro p {
+		max-width: 22rem;
+	}
+
+.pj-spacer {
+	background-color: #fff;
+	width: 10px !important;
+	flex: 0 0 10px;
+}
+
+.pj-empty {
+	align-self: center;
+	padding: 2rem;
+	color: #444;
+	width: auto !important;
+	height: auto !important;
+}
+
+/* Vorschau im Querformat: die Kachel ist breiter als das Panel hoch ist
+   (Panel 32rem), damit vom Haus mehr zu sehen ist. */
+.gallery > .pj-tile {
+	width: 40rem;
+}
+
+.pj-tile {
+	cursor: pointer;
+}
+
+	/* Parallax: das Bild ist etwas breiter als die Kachel und verschiebt sich
+	   beim seitwaerts Scrollen gegen die Scrollrichtung, wodurch es langsamer
+	   zu laufen scheint. Das Bild ragt 5rem ueber jede Kante hinaus, damit beim
+	   Verschieben keine Luecke entsteht. --pj-shift setzt assets/js/projekte.js.
+	   Bewusst ohne Transition auf transform, sonst haengt die Verschiebung
+	   der Bewegung hinterher. */
+	.gallery .pj-tile img {
+		width: calc(100% + 10rem);   /* 5rem Ueberhang je Seite, siehe SHIFT in projekte.js */
+		left: -5rem;
+		transform: translateX(var(--pj-shift, 0px)) scale(var(--pj-zoom, 1));
+		transition: filter 0.25s ease-in-out;
+	}
+
+		/* Beim Ueberfahren nur entfaerben. Eine zusaetzliche Skalierung wuerde
+		   Verschiebung und Zoom ueberschreiben. */
+		.gallery .pj-tile:hover img {
+			filter: grayscale(0%);
+			transform: translateX(var(--pj-shift, 0px)) scale(var(--pj-zoom, 1));
+		}
+
+	/* Aufdecken: Wenn ein Haus zum ersten Mal ins Bild kommt, faehrt das Foto
+	   aus einer leichten Vergroesserung auf seine normale Groesse zurueck.
+	   Die Klasse pj-seen setzt assets/js/projekte.js, und zwar nur einmal.
+	   Der Zoom laeuft ueber eine eigene Variable, damit die Verschiebung des
+	   Parallax weiterhin ohne Verzoegerung folgt. */
+	@property --pj-zoom {
+		syntax: '<number>';
+		inherits: false;
+		initial-value: 1;
+	}
+
+	.gallery .pj-tile img {
+		--pj-zoom: 1.14;
+	}
+
+	.gallery .pj-tile.pj-seen img {
+		--pj-zoom: 1;
+		transition: --pj-zoom 1s cubic-bezier(0.23, 1, 0.32, 1), filter 0.25s ease-in-out;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+
+		.gallery .pj-tile img,
+		.gallery .pj-tile.pj-seen img {
+			--pj-zoom: 1;
+			transition: filter 0.25s ease-in-out;
+		}
+
+	}
+
+	.pj-tile-title {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		z-index: 2;
+		padding: 1.25rem 1.5rem;
+		color: #fff;
+		font-size: 1.1rem;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		line-height: 1.3;
+		background: linear-gradient(to top, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0));
+		pointer-events: none;
+	}
+
+		.pj-tile-title small {
+			display: block;
+			font-size: 0.7em;
+			letter-spacing: 0.1em;
+			opacity: 0.8;
+			text-transform: none;
+		}
+
+/* Lightbox */
+
+.pj-lightbox {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	z-index: 12000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background-color: rgba(46, 43, 55, 0.92);
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition: opacity 0.35s ease, visibility 0.35s;
+	outline: 0;
+	user-select: none;
+	-webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+
+	.pj-lightbox.is-visible {
+		opacity: 1;
+		visibility: visible;
+		pointer-events: auto;
+	}
+
+	.pj-lb-stage {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		height: 100%;
+	}
+
+		.pj-lb-stage img {
+			display: block;
+			max-width: 90vw;
+			max-height: 85vh;
+			box-shadow: 0 1rem 3rem 0 rgba(0, 0, 0, 0.35);
+			opacity: 0;
+			transform: translateY(0.75rem);
+			transition: opacity 0.3s ease, transform 0.3s ease;
+			cursor: pointer;
+		}
+
+		.pj-lightbox.is-loaded .pj-lb-stage img {
+			opacity: 1;
+			transform: translateY(0);
+		}
+
+	/* Vor/Zurück: Template-Buttons (.button.circle.icon), nur positioniert.
+	   Selektor bewusst spezifisch, da .button.icon.circle "position: relative" setzt. */
+	.pj-lightbox .button.circle.pj-lb-btn {
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		z-index: 1;
+	}
+
+		.pj-lightbox .button.circle.pj-lb-prev { left: 2rem; }
+		.pj-lightbox .button.circle.pj-lb-next { right: 2rem; }
+
+	/* Schliessen: das .exit-Kreuz des Templates, nur klickbar gemacht. */
+	.pj-lb-close {
+		z-index: 1;
+	}
+
+	.pj-lb-caption {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 1.25rem;
+		display: flex;
+		justify-content: center;
+		gap: 1.5rem;
+		color: rgba(255, 255, 255, 0.85);
+		font-size: 0.9rem;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		pointer-events: none;
+	}
+
+		.pj-lb-counter {
+			opacity: 0.6;
+		}
+
+body.pj-lightbox-open {
+	overflow: hidden;
+}
+
+@media screen and (max-width: 736px) {
+
+	.pj-spacer {
+		width: 100% !important;
+		height: 10px;
+		flex: 0 0 10px;
+	}
+
+	.pj-intro p {
+		max-width: none;
+	}
+
+	/* Untereinander statt nebeneinander - die feste Breite von oben aufheben. */
+	.gallery > .pj-tile {
+		width: 100%;
+	}
+
+	.pj-lb-stage img {
+		max-width: 100vw;
+	}
+
+	.pj-lightbox .button.circle.pj-lb-prev { left: 0.5rem; }
+	.pj-lightbox .button.circle.pj-lb-next { right: 0.5rem; }
+
+}

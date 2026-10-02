@@ -1,0 +1,197 @@
+/*
+	Intro: Visitenkarte -> Broschüre
+	Die erste Panel (Logo + Adresse) wird zuerst allein wie eine Visitenkarte
+	präsentiert. Danach rutscht sie nach links und die übrigen Panels klappen
+	nacheinander wie die Seiten einer Broschüre dahinter hervor.
+	Logik: assets/js/intro.js (setzt die Klassen is-card / is-unfolding / is-open
+	auf <body> und --card-shift auf <html>).
+*/
+
+:root {
+	--card-shift: 0px;
+	--card-radius: 6px;
+	--card-shadow:
+		0 40px 70px -20px rgba(30, 28, 35, 0.45),
+		0 22px 34px -22px rgba(30, 28, 35, 0.35),
+		0 1px 2px rgba(30, 28, 35, 0.12);
+	--intro-ease: cubic-bezier(0.77, 0, 0.175, 1);
+	--leaf-ease: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* Untergrund: eine ruhige, leicht warme Fläche, auf der Karte und Broschüre liegen. */
+body:after {
+	background-color: #ffffff;
+	background-image: none;
+	/* Dunkle Variante zum Ausprobieren:
+	background-image: linear-gradient(180deg, #24221f 0%, #363634 100%);
+	background-repeat: no-repeat;
+	background-size: cover; */
+}
+
+@media screen and (min-width: 737px) {
+
+	/* Nur transform und opacity werden animiert. Der Wrapper-Schatten des
+	   Templates liegt auf einem Pseudo-Element und wird per opacity eingeblendet,
+	   sobald "Ueber uns" flach liegt. So wird er nie pro Frame neu gezeichnet. */
+
+	#wrapper {
+		box-shadow: none;
+		isolation: isolate; /* eigener Stacking-Kontext, damit ::before hinter den Panels bleibt */
+		transition:
+			transform 0.9s var(--intro-ease) 0.8s, /* erst wenn "Ueber uns" flach liegt */
+			opacity 0.6s ease-out;
+	}
+
+		#wrapper::before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			pointer-events: none;
+			box-shadow: 0 2rem 4rem 0.25rem rgba(46, 43, 55, 0.575);
+			opacity: 1;
+			transition: opacity 0.5s ease-out 0.1s; /* zusammen mit dem Aufklappen, sonst steht "Ueber uns" kurz weiss auf weiss */
+		}
+
+	#wrapper > .panel {
+		transform-origin: left center;
+		backface-visibility: hidden;
+		-webkit-backface-visibility: hidden;
+		transition:
+			transform 0.7s var(--leaf-ease),
+			opacity 0.2s linear,
+			box-shadow 0.5s ease-out 0.1s,
+			border-radius 0.5s ease-out;
+	}
+
+	/* Reihenfolge: 1. "Ueber uns" klappt hinter der Karte nach rechts auf,
+	   2. danach rutscht die ganze Broschuere nach links. Sonst wird nichts
+	   animiert; die uebrigen Panels sind ab dem Aufklappen einfach da. */
+	#wrapper > .intro-leaf {
+		transition-delay: 0.1s, 0.1s, 0s, 0s;
+	}
+
+	/* Compositor-Hinweis nur waehrend Karte und Aufklappen, danach wieder weg. */
+	body.is-card #wrapper > .intro-leaf,
+	body.is-unfolding #wrapper > .intro-leaf {
+		will-change: transform;
+	}
+
+	/* ---------- Zustand: Visitenkarte ---------- */
+
+	body.is-card #wrapper,
+	body.is-preload.is-card #wrapper {
+		transform: translateX(var(--card-shift));
+		opacity: 1;
+		transition: none;
+	}
+
+		body.is-card #wrapper::before {
+			opacity: 0;
+			transition: none;
+		}
+
+	body.is-card #wrapper > .intro-leaf {
+		transform: perspective(2200px) rotateY(90deg); /* +90: Blatt liegt hinter der Bildebene und klappt nach vorne auf */
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	/* Nicht animiert: waehrend die Karte steht unsichtbar, danach sofort da. */
+	body.is-card #wrapper > .intro-rest {
+		opacity: 0;
+		pointer-events: none;
+		transition: none;
+	}
+
+	#wrapper > .intro-rest {
+		transition: none;
+	}
+
+	body.is-card #wrapper > .intro-card {
+		border-radius: var(--card-radius);
+		box-shadow: var(--card-shadow);
+		animation: intro-card-in 0.9s cubic-bezier(0.23, 1, 0.32, 1) both;
+	}
+
+	/* Solange main.js "is-preload" gesetzt hat, sind alle Animationen abgeschaltet.
+	   Damit die Karte nicht erst ruhend erscheint und dann von unten einfaehrt,
+	   bleibt sie bis zum Start der Animation unsichtbar. */
+	body.is-preload.is-card #wrapper > .intro-card {
+		opacity: 0;
+	}
+
+	body.is-card #wrapper > .scrollZone {
+		display: none;
+	}
+
+	/* Fortschrittsbalken erst zeigen, wenn die Broschuere offen ist. */
+	.header {
+		transition: opacity 0.4s ease-out;
+	}
+
+	body.is-card .header,
+	body.is-unfolding .header {
+		opacity: 0;
+	}
+
+	/* Der runde Pfeil-Button auf der Karte atmet leicht (nur transform). */
+	body.is-card .intro-card .actions .button {
+		animation: intro-pulse 2s cubic-bezier(0.45, 0, 0.55, 1) 1.2s infinite;
+	}
+
+	@keyframes intro-card-in {
+		0% {
+			opacity: 0;
+			transform: perspective(1400px) translateY(28px) rotateX(9deg) scale(0.97);
+		}
+		100% {
+			opacity: 1;
+			transform: perspective(1400px) translateY(0) rotateX(0) scale(1);
+		}
+	}
+
+	@keyframes intro-pulse {
+		0%, 100% { transform: scale(1); }
+		50%      { transform: scale(1.06); }
+	}
+
+}
+
+/* Panels (About, Team, Projekte ...) liegen weiss auf dem grauen Untergrund.
+   Karte und Kontakt behalten ihr gepunktetes Muster (.start). */
+#wrapper > .panel {
+	background-color: #fff;
+}
+
+.panel.banner .start .logo {
+	width: 66%;
+	height: auto; /* main.css setzt 180px fest; Hoehe folgt sonst nicht der Breite und das Logo verzerrt */
+	margin-bottom: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	#wrapper,
+	#wrapper > .panel {
+		transition: none !important;
+		animation: none !important;
+	}
+
+}
+
+/* ------------------------------------------------------------------
+   Pfeil auf der Karte
+
+   Font Awesome zeichnet den Winkel mit kraeftigem Strich. Ersetzt durch eine
+   duenne Linie (1.5 auf 24), damit er zur Logoschrift passt.
+   ------------------------------------------------------------------ */
+
+.panel.banner .button.icon.circle:before {
+	content: '';
+	background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M9 4L17 12L9 20' fill='none' stroke='%23FF883E' stroke-width='1.5'/%3E%3C/svg%3E");
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: 1.15rem;
+	left: 0;
+}

@@ -1,0 +1,85 @@
+/*
+	Titel-Typografie und Links
+
+	Die Abschnittstitel laufen in Michroma, das die Logoschrift aufgreift, und
+	beginnen mit einem Unterstrich wie "_123" im Logo.
+	Michroma laeuft deutlich breiter als daxbold, daher kleinere Grade und
+	keine negative Laufweite.
+*/
+
+h1, h2, h3, h4, h5, h6 {
+	font-family: "michroma", "daxbold", sans-serif;
+	font-weight: 400;      /* Michroma hat nur einen Schnitt */
+	letter-spacing: 0;     /* main.css setzt -0.05em, das wuerde Michroma quetschen */
+}
+
+h1 { font-size: 2.25rem; }
+h2 { font-size: 1.4rem; }
+h3 { font-size: 1.1rem; }
+
+/* Unterstrich als Marke vor dem Titel. Rein dekorativ, deshalb als
+   Pseudo-Element mit leerem Alternativtext: Screenreader lesen ihn nicht mit. 
+h1.major::before,
+h2.major::before,
+h3.major::before {
+	content: "_";
+}
+
+@supports (content: "x" / "y") {
+
+	h1.major::before,
+	h2.major::before,
+	h3.major::before {
+		content: "_" / "";
+	}
+
+}*/
+
+/* Die dekorative Linie des Templates entfaellt - der Unterstrich uebernimmt
+   diese Rolle. Sie war auf den weissen Flaechen ohnehin unsichtbar. */
+h1.major:after,
+h2.major:after,
+h3.major:after {
+	display: none;
+}
+
+h1.major { margin-bottom: 1.75rem; }
+h2.major { margin-bottom: 1.25rem; }
+h3.major { margin-bottom: 1rem; }
+
+/* ------------------------------------------------------------------
+   Links
+
+   main.css faerbt Links beim Ueberfahren beige (#ffe4b4) und blendet die
+   Unterlinie aus - auf den weissen Flaechen ist der Link damit unsichtbar.
+   Stattdessen bleibt der Text stehen und die punktierte Linie wird orange.
+   ------------------------------------------------------------------ */
+
+a:hover {
+	color: inherit;
+	border-bottom-color: #ff850d;
+	border-bottom-style: solid;
+}
+
+/* Kontaktdaten im Kontakt-Panel */
+.kontakt-daten {
+	line-height: 1.9;
+}
+
+/* ------------------------------------------------------------------
+   Titelhoehe
+
+   Alle Abschnittstitel beginnen auf derselben Hoehe. Ohne das haengt die
+   Titelposition an der Textmenge, weil die Spalten vertikal zentriert sind:
+   viel Text schiebt den Titel nach oben, wenig Text nach unten.
+   ------------------------------------------------------------------ */
+
+@media screen and (min-width: 737px) {
+
+	#first .content,
+	.panel > .intro {
+		justify-content: flex-start;
+		padding-top: 7.75rem;
+	}
+
+}
