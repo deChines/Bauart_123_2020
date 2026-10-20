@@ -1,5 +1,8 @@
 /*
-	"Wo stehen Sie?" - zeigt zur gewaehlten Ausgangslage den passenden Text.
+	"Wo stehen Sie?" - zeigt zur gewaehlten Ausgangslage den passenden Text und
+	sorgt dafuer, dass die E-Mail-Links den passenden Betreff tragen.
+
+	Einzige Quelle fuer den Betreff ist data-subject am jeweiligen Auswahl-Knopf.
 	Die Texte stehen im HTML; hier wird nur umgeschaltet.
 */
 (function () {
@@ -11,20 +14,40 @@
 	var options = Array.prototype.slice.call(panel.querySelectorAll('.al-option')),
 		results = Array.prototype.slice.call(panel.querySelectorAll('.al-result'));
 
-	// Die E-Mail-Adresse im Kontakt-Panel bekommt den Betreff der gewaehlten
-	// Ausgangslage. So steht sie nur einmal auf der Seite, weiss aber trotzdem,
-	// worum es geht.
-	var kontaktMail = document.getElementById('kontakt-mail'),
-		mailBase = kontaktMail ? kontaktMail.getAttribute('href').split('?')[0] : null;
+	function mailto(address, subject) {
+		return 'mailto:' + address + (subject ? '?subject=' + encodeURIComponent(subject) : '');
+	}
 
-	function select(id) {
+	function addressOf(link) {
+		return link.getAttribute('href').replace(/^mailto:/, '').split('?')[0];
+	}
+
+	// 1. Die Knoepfe in den Antworten: Betreff aus der zugehoerigen Option.
+	//    Die hrefs im HTML bleiben als Rueckfall ohne JavaScript stehen.
+	options.forEach(function (o) {
+		var result = document.getElementById(o.getAttribute('data-for')),
+			cta = result && result.querySelector('.al-cta');
+		if (cta) cta.setAttribute('href', mailto(addressOf(cta), o.getAttribute('data-subject')));
+	});
+
+	// 2. Alle uebrigen Mail-Links der Seite (Karte vorne, Kontakt hinten).
+	//    Sie bekommen erst einen Betreff, wenn der Besucher selbst eine Lage
+	//    gewaehlt hat - die automatische Vorauswahl zaehlt nicht, sonst stuende
+	//    bei jeder gewoehnlichen Anfrage "Idee ohne Grundstueck" im Betreff.
+	var generalMail = Array.prototype.filter.call(
+		document.querySelectorAll('a[href^="mailto:"]'),
+		function (a) { return !a.classList.contains('al-cta'); }
+	);
+
+	function select(id, byVisitor) {
 		options.forEach(function (o) {
 			var on = o.getAttribute('data-for') === id;
 			o.classList.toggle('is-active', on);
 			o.setAttribute('aria-pressed', on ? 'true' : 'false');
-			if (on && kontaktMail && o.getAttribute('data-subject')) {
-				kontaktMail.setAttribute('href',
-					mailBase + '?subject=' + encodeURIComponent(o.getAttribute('data-subject')));
+			if (on && byVisitor) {
+				generalMail.forEach(function (a) {
+					a.setAttribute('href', mailto(addressOf(a), o.getAttribute('data-subject')));
+				});
 			}
 		});
 		results.forEach(function (r) {
@@ -34,7 +57,7 @@
 
 	options.forEach(function (o) {
 		o.addEventListener('click', function () {
-			select(o.getAttribute('data-for'));
+			select(o.getAttribute('data-for'), true);
 		});
 	});
 
@@ -42,5 +65,5 @@
 
 	// Erste Option ist vorgewaehlt: der markierte Eintrag mit Antwort daneben
 	// zeigt, wie die Liste funktioniert - ohne erklaerenden Text.
-	if (options.length) select(options[0].getAttribute('data-for'));
+	if (options.length) select(options[0].getAttribute('data-for'), false);
 })();
