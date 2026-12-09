@@ -83,3 +83,22 @@ a:hover {
 	}
 
 }
+
+/* ------------------------------------------------------------------
+   Handy: vertikaler Rhythmus
+
+   Auf dem Handy stehen die Abschnitte untereinander. Das Template gibt
+   ihnen oben knapp 3rem und unten 1.4rem - zu wenig, die Abschnitte kleben
+   aneinander. Jetzt 4rem ueber jedem Titel und 3.25rem unter jedem Abschnitt.
+   ------------------------------------------------------------------ */
+
+@media screen and (max-width: 736px) {
+
+	.panel > .intro,
+	.panel.spotlight .content,
+	.panel.banner .content {
+		padding-top: 4rem;
+		padding-bottom: 3.25rem;
+	}
+
+}

@@ -203,18 +203,30 @@ body.pj-lightbox-open {
 
 	.pj-spacer {
 		width: 100% !important;
-		height: 10px;
-		flex: 0 0 10px;
+		height: 1rem;
+		flex: 0 0 1rem;
 	}
 
 	.pj-intro p {
 		max-width: none;
 	}
 
-	/* Untereinander statt nebeneinander - die feste Breite von oben aufheben. */
+	/* Untereinander statt nebeneinander - die feste Breite von oben aufheben.
+	   Das Template macht die Bilder auf dem Handy 40rem hoch, also fast
+	   bildschirmfuellend. Querformat 4:3 zeigt das Haus und laesst den
+	   naechsten Abschnitt in Sichtweite. */
 	.gallery > .pj-tile {
 		width: 100%;
+		height: auto;
+		aspect-ratio: 4 / 3;
 	}
+
+		/* Kein Parallax auf dem Handy, also auch kein Ueberhang: das ganze Bild
+		   ist sichtbar statt nur rund 70 Prozent seiner Breite. */
+		.gallery .pj-tile img {
+			width: 100%;
+			left: 0;
+		}
 
 	.pj-lb-stage img {
 		max-width: 100vw;

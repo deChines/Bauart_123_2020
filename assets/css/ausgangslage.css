@@ -26,7 +26,13 @@
 }
 
 	/* Ueberschreibt die globalen Button-Regeln des Templates: Rahmen,
-	   Versalien, Laufweite, feste Hoehe und die erzwungene Textfarbe. */
+	   Versalien, Laufweite, feste Hoehe und die erzwungene Textfarbe.
+
+	   Affordanz ohne Hilfetext: jede Lage ist eine Zeile wie in einer Liste,
+	   von Haarlinien getrennt, mit einem duennen Pfeil rechts (gleicher Strich
+	   wie auf der Visitenkarte). Beim Ueberfahren hellt die Zeile auf und der
+	   Pfeil wird orange und rueckt vor. Die gewaehlte Zeile ist hellorange
+	   hinterlegt, fett und markiert. */
 	.al-panel .al-option {
 		appearance: none;
 		-webkit-appearance: none;
@@ -35,12 +41,13 @@
 		width: 100%;
 		height: auto;
 		margin: 0;
-		padding: 0.7rem 1rem 0.7rem 1.75rem;
+		padding: 0.8rem 2.75rem 0.8rem 1.75rem;
 		border: 0;
+		border-bottom: 1px solid #ebeae6;
 		border-radius: 0;
 		box-shadow: none;
 		background: transparent;
-		color: #97948e !important;
+		color: #5f5c66 !important;   /* 6.3:1 auf Weiss */
 		font-family: "daxlight";
 		font-size: 1.05rem;
 		font-weight: 300;
@@ -50,8 +57,13 @@
 		text-transform: none;
 		white-space: normal;
 		cursor: pointer;
+		-webkit-tap-highlight-color: transparent;
 		transition: color 0.2s ease, background-color 0.2s ease;
 	}
+
+		.al-panel .al-option:first-child {
+			border-top: 1px solid #ebeae6;
+		}
 
 		/* Marke der gewaehlten Zeile: ein kleines Quadrat im linken Freiraum.
 		   Es erscheint nur einmal, kann also keine Reihenfolge suggerieren. */
@@ -59,7 +71,7 @@
 			content: '';
 			position: absolute;
 			left: 0.7rem;
-			top: 1.35rem;
+			top: 1.45rem;
 			width: 7px;
 			height: 7px;
 			background-color: #ff850d;
@@ -68,15 +80,44 @@
 			transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.23, 1, 0.32, 1);
 		}
 
-		.al-panel .al-option:hover {
-			box-shadow: none;
-			color: #57545c !important;
+		/* Pfeil rechts: SVG als Maske, damit die Farbe per background-color
+		   wechseln kann. */
+		.al-panel .al-option::after {
+			content: '';
+			position: absolute;
+			right: 0.85rem;
+			top: 50%;
+			width: 1rem;
+			height: 1rem;
+			margin-top: -0.5rem;
+			background-color: #b3b0aa;
+			-webkit-mask: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 4L17 12L9 20' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
+			mask: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 4L17 12L9 20' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
+			transition: background-color 0.2s ease, transform 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+		}
+
+		@media (hover: hover) and (pointer: fine) {
+
+			.al-panel .al-option:hover {
+				box-shadow: none;
+				color: #2e2b37 !important;
+				background-color: #faf8f5;
+			}
+
+				.al-panel .al-option:hover::after {
+					background-color: #ff850d;
+					transform: translateX(3px);
+				}
+
+		}
+
+		.al-panel .al-option:active {
+			background-color: #fff4e8;
 		}
 
 		.al-panel .al-option.is-active {
 			color: #2e2b37 !important;
 			background-color: #fff4e8;   /* helles Logo-Orange, Text darauf 11:1 */
-			border-radius: 2px;
 			font-family: "daxbold";
 			font-weight: normal;
 		}
@@ -86,9 +127,14 @@
 				transform: scale(1);
 			}
 
+			.al-panel .al-option.is-active::after {
+				background-color: #ff850d;
+				transform: translateX(3px);
+			}
+
 		.al-panel .al-option:focus-visible {
 			outline: 2px solid #ff850d;
-			outline-offset: 3px;
+			outline-offset: -2px;
 		}
 
 /* ---------- Die Antwort ---------- */
@@ -123,9 +169,9 @@
 	.al-cta {
 		display: inline-block;
 		margin: 0 0 1.25rem 0;
-		padding: 0.7rem 1.4rem;
+		padding: 0.4rem 1.4rem;
 		border: 0;                      /* a traegt im Template eine punktierte Linie */
-		border-radius: 2px;
+		border-radius: 6px;             /* gleicher Radius wie die Visitenkarte */
 		background-color: #ff850d;
 		color: #2e2b37;                 /* 5.7:1 auf Logo-Orange */
 		font-family: "daxbold";
@@ -168,7 +214,8 @@
 @media (prefers-reduced-motion: reduce) {
 
 	.al-ready .al-result.is-active { animation: none; }
-	.al-panel .al-option::before { transition: none; }
+	.al-panel .al-option::before,
+	.al-panel .al-option::after { transition: none; }
 
 }
 
@@ -176,10 +223,46 @@
 
 	.al-intro p { max-width: none; }
 
-	.al-choices,
-	.al-results {
-		width: 100%;
-		padding: 0 1.75rem 1.5rem;
+	/* Einleitung und Auswahl gehoeren zusammen: weniger Abstand dazwischen
+	   als zwischen den Abschnitten. */
+	.panel > .intro.al-intro {
+		padding-bottom: 1.75rem;
 	}
+
+	.al-choices {
+		width: 100%;
+		padding: 0 1.75rem;
+	}
+
+		/* Text buendig mit dem Titel; die Flaeche und die Marke ragen dafuer
+		   in den Seitenrand hinein, statt die Zeilen einzuruecken. */
+		.al-panel .al-option {
+			width: calc(100% + 2.5rem);
+			margin: 0 -1.25rem;
+			padding: 0.85rem 2.75rem 0.85rem 1.25rem;
+		}
+
+			.al-panel .al-option::before {
+				left: 0.45rem;
+				top: calc(1.61rem - 3.5px);   /* Mitte der ersten Zeile */
+			}
+
+			.al-panel .al-option::after {
+				right: 1.25rem;   /* buendig mit dem rechten Textrand */
+			}
+
+	/* Antwort klar von der Auswahl getrennt: Haarlinie und Luft darueber. */
+	.al-results {
+		width: auto;
+		margin: 2.25rem 1.75rem 0;
+		padding: 2.5rem 0 3.25rem;
+		border-top: 1px solid #e8e7e3;
+	}
+
+		/* Fingerfreundlich: mindestens 44px hoch (am Desktop bleibt 0.4rem). */
+		.al-cta {
+			padding-top: 0.65rem;
+			padding-bottom: 0.65rem;
+		}
 
 }

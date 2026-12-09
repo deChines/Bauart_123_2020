@@ -1,0 +1,97 @@
+/*
+	Untergrund: der Zeichentisch, auf dem Karte und Broschuere liegen.
+
+	Warmes Papier mit einem feinen Planraster (24px fein, 120px grob), in der
+	Mitte etwas heller wie unter einer Tischlampe, zu den Raendern hin
+	ausgeblendet. Das Raster laeuft beim seitwaerts Scrollen langsam mit
+	(--bg-x, gesetzt von assets/js/untergrund.js), dadurch liegt die Broschuere
+	spuerbar *ueber* dem Tisch. Alles bleibt unter 7 % Deckkraft, damit es nie
+	mit Bildern oder Text konkurriert.
+
+	Zur Visitenkarte gehoeren Schnittmarken wie auf einem Druckbogen. Sie
+	verschwinden, sobald die Broschuere aufklappt.
+*/
+
+:root {
+	--bg-x: 0px;
+	--bg-paper: #f3f2ee;
+	--bg-line: rgba(46, 43, 55, 0.035);
+	--bg-line-strong: rgba(46, 43, 55, 0.065);
+	--crop: rgba(46, 43, 55, 0.4);
+}
+
+body:after {
+	background-color: var(--bg-paper);
+	background-image:
+		/* Licht in der Mitte, ueberdeckt das Raster dort leicht */
+		radial-gradient(ellipse 70% 65% at 50% 48%, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0) 70%),
+		/* Grobes Raster */
+		linear-gradient(to right, var(--bg-line-strong) 1px, transparent 1px),
+		linear-gradient(to bottom, var(--bg-line-strong) 1px, transparent 1px),
+		/* Feines Raster */
+		linear-gradient(to right, var(--bg-line) 1px, transparent 1px),
+		linear-gradient(to bottom, var(--bg-line) 1px, transparent 1px);
+	background-size: 100% 100%, 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+	background-position: 0 0, var(--bg-x) 0, var(--bg-x) 0, var(--bg-x) 0, var(--bg-x) 0;
+	background-repeat: no-repeat, repeat, repeat, repeat, repeat;
+	background-attachment: scroll;
+	-webkit-mask-image: radial-gradient(ellipse 120% 110% at 50% 50%, #000 55%, rgba(0, 0, 0, 0.55) 100%);
+	mask-image: radial-gradient(ellipse 120% 110% at 50% 50%, #000 55%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+/* ---------- Schnittmarken um die Visitenkarte ---------- */
+
+@media screen and (min-width: 737px) {
+
+	/* Die Karte schneidet Ueberstehendes ab (overflow), deshalb haengen die
+	   Marken am Wrapper und uebernehmen die Kartenbreite aus --card-w
+	   (gesetzt von assets/js/untergrund.js). Acht kurze Linien in Verlaengerung
+	   der Kartenkanten, mit Abstand zur Karte wie auf einem Druckbogen. */
+		#wrapper::after {
+			--crop-gap: 14px;
+			--crop-len: 22px;
+			--o: calc(var(--crop-gap) + var(--crop-len));
+			content: '';
+			position: absolute;
+			top: calc(-1 * var(--o));
+			left: calc(-1 * var(--o));
+			width: calc(var(--card-w, 0px) + 2 * var(--o));
+			height: calc(100% + 2 * var(--o));
+			pointer-events: none;
+			background-image:
+				linear-gradient(var(--crop), var(--crop)), linear-gradient(var(--crop), var(--crop)),
+				linear-gradient(var(--crop), var(--crop)), linear-gradient(var(--crop), var(--crop)),
+				linear-gradient(var(--crop), var(--crop)), linear-gradient(var(--crop), var(--crop)),
+				linear-gradient(var(--crop), var(--crop)), linear-gradient(var(--crop), var(--crop));
+			background-repeat: no-repeat;
+			background-size:
+				1px var(--crop-len), var(--crop-len) 1px,   /* oben links */
+				1px var(--crop-len), var(--crop-len) 1px,   /* oben rechts */
+				1px var(--crop-len), var(--crop-len) 1px,   /* unten links */
+				1px var(--crop-len), var(--crop-len) 1px;   /* unten rechts */
+			background-position:
+				left var(--o) top 0,             left 0 top var(--o),
+				right var(--o) top 0,            right 0 top var(--o),
+				left var(--o) bottom 0,          left 0 bottom var(--o),
+				right var(--o) bottom 0,         right 0 bottom var(--o);
+			opacity: 0;
+			transition: opacity 0.3s ease-out;
+		}
+
+		/* Erst wenn die Karte liegt, dann ruhig einblenden. */
+		body.is-card #wrapper::after {
+			opacity: 1;
+			transition: opacity 0.8s ease-out 0.7s;
+		}
+
+}
+
+@media screen and (max-width: 736px) {
+
+	/* Auf dem Handy liegen die Abschnitte bildfuellend uebereinander, der
+	   Tisch ist kaum zu sehen. Ruhig und ohne Bewegung. */
+	body:after {
+		background-position: 0 0, 0 0, 0 0, 0 0, 0 0;
+	}
+
+}

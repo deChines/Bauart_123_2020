@@ -106,7 +106,16 @@
 		);
 		if (!items.length) return;
 
+		// Auf dem Handy stehen die Kacheln untereinander, seitwaerts wird nicht
+		// gescrollt. Dort keine Verschiebung - das Bild hat dann auch keinen
+		// Ueberhang mehr (projekte.css), jede Verschiebung zeigte eine Luecke.
+		var wide = window.matchMedia('(min-width: 737px)');
+
 		function update() {
+			if (!wide.matches) {
+				items.forEach(function (o) { o.img.style.removeProperty('--pj-shift'); });
+				return;
+			}
 			var mid = window.innerWidth / 2;
 			items.forEach(function (o) {
 				var r = o.tile.getBoundingClientRect();

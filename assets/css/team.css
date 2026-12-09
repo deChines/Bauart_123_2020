@@ -1,4 +1,4 @@
-/* Team: 2 x 2 Portraits, Bildunterschrift darunter */
+/* Team: zwei Gruender-Portraits nebeneinander, darunter die Lernenden nur mit Namen */
 
 /* Gepunktetes Muster wie Karte und Kontakt: trennt die Einleitung optisch
    von der weissen "Ueber uns"-Seite davor. */
@@ -10,11 +10,12 @@
 		max-width: 22rem;
 	}
 
-/* 2 x 2 Raster. Ueberschreibt display:flex und .gallery > * aus dem Template. */
+/* Raster: oben zwei Portraits, unten eine Zeile fuer die Lernenden.
+   Ueberschreibt display:flex und .gallery > * aus dem Template. */
 .team-gallery {
 	display: grid;
 	grid-template-columns: repeat(2, 13rem);
-	grid-template-rows: 1fr 1fr;
+	grid-template-rows: minmax(0, 1fr) auto;
 	gap: 1rem 1.75rem;
 	padding: 2rem 3rem;
 	height: 100%;
@@ -76,6 +77,27 @@
 			color: #555;
 		}
 
+	/* Lernende: bewusst nur Namen, ohne Foto. Haarlinie trennt sie von den
+	   Gruendern, gleiche Schrift wie die Bildunterschriften. */
+	.team-gallery > .team-learners {
+		grid-column: 1 / -1;
+		width: auto;
+		height: auto;
+		margin: 0.75rem 0 0 0;
+		padding-top: 1rem;
+		border-top: 1px solid #e8e7e3;
+		font-size: 0.95rem;
+		line-height: 1.4;
+		color: #2e2b37;
+	}
+
+		.team-learners small {
+			display: block;
+			margin-bottom: 0.15rem;
+			font-size: 0.8rem;
+			color: #555;
+		}
+
 @media screen and (max-width: 736px) {
 
 	.team-intro p {
@@ -86,8 +108,8 @@
 		grid-template-columns: 1fr 1fr;
 		grid-template-rows: auto;
 		height: auto;
-		padding: 1.5rem;
-		gap: 1.5rem;
+		padding: 2.75rem 1.75rem 3.25rem;
+		gap: 2.25rem 1.25rem;
 	}
 
 		.team-photo {

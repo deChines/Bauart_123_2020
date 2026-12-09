@@ -279,6 +279,13 @@ def main():
 
     b = Builder(force)
     projects = b.projects()
+    # Die Originale liegen nicht im Repository (.gitignore). Fehlen sie, etwa
+    # nach einem frischen Klon, bleibt der bestehende Stand unangetastet -
+    # sonst wuerden alle Web-Bilder als "veraltet" geloescht.
+    if not projects:
+        print("\nKeine Projektordner mit Originalfotos gefunden - nichts geaendert.")
+        print("Die Seite nutzt weiter die vorhandenen Bilder in images/web/.")
+        return
     b.team()
     b.logo()
     removed = b.cleanup()
