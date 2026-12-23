@@ -150,7 +150,7 @@
 		   die Fuesse stehen auf einer gemeinsamen Linie (0.1 Einheiten ueber
 		   dem Zellenboden), auch wenn ein Bart tiefer haengt als die Schuhe.
 		   Einheit --u = Zellenbreite, oder weniger, wenn die Zelle zu niedrig
-		   ist (1.88 = hoechster Wichtel samt Abstand, in Zellenbreiten).
+		   ist (1.92 = hoechster Wichtel samt Abstand, in Zellenbreiten).
 		   --k, --f und --fy stehen pro Bild in index.html. */
 		@supports (width: 1cqw) {
 
@@ -161,7 +161,7 @@
 			}
 
 				.team-wichtel .team-photo img {
-					--u: min(100cqw, 100cqh / 1.88);
+					--u: min(100cqw, 100cqh / 1.92);
 					position: absolute;
 					left: 50%;
 					bottom: calc(var(--u) * (0.1 - var(--f, 0.114) * var(--k, 1)));
