@@ -140,11 +140,12 @@
 
 @media screen and (max-width: 736px) {
 
-	/* Auf dem Handy ist das Logo groesser: kleineres Siegel, naeher an der
-	   Ecke, damit es das Logo nicht beruehrt. */
+	/* Auf dem Handy: Groesse an die Bildschirmbreite gebunden (gut ein
+	   Viertel), nah an der Ecke. Mehr geht nicht: das Logo reicht bis rund
+	   69 % der Breite, ab 28vw beruehrt das Siegel das "u". */
 	.panel > .jubi {
-		--jubi-size: 6rem;
-		--cube: 1.7rem;
+		--jubi-size: clamp(6rem, 27vw, 7.5rem);   /* waechst mit der Bildschirmbreite */
+		--cube: calc(var(--jubi-size) * 0.285);
 		top: 0.75rem;
 		right: 0.75rem;
 	}

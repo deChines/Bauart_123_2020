@@ -204,6 +204,13 @@ body:after {
    duenne Linie (1.5 auf 24), damit er zur Logoschrift passt.
    ------------------------------------------------------------------ */
 
+/* Knopf buendig mit Logo und Adresse: beide sind 20px eingerueckt (Rand des
+   Logos, padding der Adresse), die Knopfzeile war es nicht. ul.actions zieht
+   ausserdem 0.75rem nach links (Template), das wird hier mit verrechnet. */
+.panel.banner ul.actions {
+	margin-left: calc(20px - 0.75rem);
+}
+
 .panel.banner .button.icon.circle:before {
 	content: '';
 	background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M9 4L17 12L9 20' fill='none' stroke='%23FF883E' stroke-width='1.5'/%3E%3C/svg%3E");
@@ -211,4 +218,13 @@ body:after {
 	background-repeat: no-repeat;
 	background-size: 1.15rem;
 	left: 0;
+}
+
+/* Auf dem Handy geht es nach unten weiter, nicht nach rechts. */
+@media screen and (max-width: 736px) {
+
+	.panel.banner .button.icon.circle:before {
+		transform: rotate(90deg);
+	}
+
 }
