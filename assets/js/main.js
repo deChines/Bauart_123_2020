@@ -35,7 +35,8 @@
 				scrollZones: {
 
 					// If true, enables scrolling via scroll zones on the left/right edges of the scren.
-						enabled: true,
+					// Abgeschaltet: die Seite soll nicht von selbst laufen, wenn die Maus am Rand steht.
+						enabled: false,
 
 					// Sets the speed at which the page scrolls when a scroll zone is active (higher = faster scroll, lower = slower scroll).
 						speed: 15
@@ -332,7 +333,12 @@
 						target = null;
 					};
 
-					var glide = function(now) {
+					var glide = function() {
+
+						// Eigene Uhr statt des Zeitstempels vom Browser: der gilt fuer
+						// den Bildanfang und kann vor dem Mausrad-Ereignis liegen. Dann
+						// waere die Zeitspanne negativ und die Seite ruckte rueckwaerts.
+							var now = window.performance.now();
 
 						rafId = null;
 
@@ -345,7 +351,7 @@
 								return;
 							}
 
-						var	dt = Math.min(now - lastTime, 50),
+						var	dt = Math.max(0, Math.min(now - lastTime, 50)),
 							diff = target - pos;
 
 						lastTime = now;

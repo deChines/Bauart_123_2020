@@ -24,7 +24,7 @@
 }
 
 html {
-	background-color: #f3f2ee;   /* Papierton des Untergrunds */
+	background-color: #f2f2f2;   /* Papierton des Untergrunds */
 }
 
 body {
@@ -34,7 +34,7 @@ body {
 @media (prefers-color-scheme: dark) {
 
 	/* Ausdruecklich dieselben Farben wie im Hellen. */
-	html { background-color: #f3f2ee; }
+	html { background-color: #f2f2f2; }
 	body { color: #000; }
 
 }

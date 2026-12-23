@@ -1,11 +1,11 @@
 /*
 	Untergrund: der Zeichentisch, auf dem Karte und Broschuere liegen.
 
-	Warmes Papier mit einem feinen Planraster (24px fein, 120px grob), in der
+	Neutral hellgraues Papier mit einem feinen Planraster (24px fein, 120px grob), in der
 	Mitte etwas heller wie unter einer Tischlampe, zu den Raendern hin
 	ausgeblendet. Das Raster laeuft beim seitwaerts Scrollen langsam mit
 	(--bg-x, gesetzt von assets/js/untergrund.js), dadurch liegt die Broschuere
-	spuerbar *ueber* dem Tisch. Alles bleibt unter 5 % Deckkraft, damit es nie
+	spuerbar *ueber* dem Tisch. Alles bleibt unter 3 % Deckkraft, damit es nie
 	mit Bildern oder Text konkurriert.
 
 	Zur Visitenkarte gehoeren Schnittmarken wie auf einem Druckbogen. Sie
@@ -14,9 +14,9 @@
 
 :root {
 	--bg-x: 0px;
-	--bg-paper: #f3f2ee;
-	--bg-line: rgba(46, 43, 55, 0.022);
-	--bg-line-strong: rgba(46, 43, 55, 0.042);
+	--bg-paper: #f2f2f2;
+	--bg-line: rgba(46, 43, 55, 0.013);
+	--bg-line-strong: rgba(46, 43, 55, 0.026);
 	--crop: rgba(46, 43, 55, 0.4);
 }
 
