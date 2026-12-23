@@ -156,3 +156,22 @@ a:hover {
 	}
 
 }
+
+/* ------------------------------------------------------------------
+   Karte (Google Maps)
+
+   Fuellt ihren Abschnitt genau: so hoch wie die Broschuere (32rem).
+   - rem statt em: sonst waechst die Karte mit der Schriftgroesse des
+     Fliesstexts mit (auf dem Handy 18 statt 16 px).
+   - display: block: als Inline-Element liesse das iframe unten einen
+     Spalt frei (Platz fuer Unterlaengen der Textzeile).
+   Bewusst ohne loading="lazy": die Karte soll fertig sein, bevor man
+   hinscrollt, und nicht halb aufgebaut erscheinen.
+   ------------------------------------------------------------------ */
+
+.panel.map iframe.karte {
+	display: block;
+	width: 100%;
+	height: 32rem;
+	border: 0;
+}

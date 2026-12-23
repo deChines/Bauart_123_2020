@@ -10,8 +10,12 @@
 	   Panels klappen nacheinander wie Broschüren-Seiten auf.
 	3. Danach verhält sich die Seite wie gewohnt (horizontales Scrollen).
 
-	Auf kleinen Bildschirmen und bei "Bewegung reduzieren" wird das Intro
-	übersprungen.
+	Auf dem Handy (unter 737px) gibt es dieselbe Karte, aber kein Aufklappen:
+	die Abschnitte stehen dort untereinander. Die Karte liegt zuerst klein und
+	mittig auf dem Untergrund und zoomt dann heran, bis sie die Breite füllt;
+	der Rest der Seite blendet darunter ein.
+
+	Bei "Bewegung reduzieren" wird das Intro übersprungen.
 */
 (function () {
 	'use strict';
@@ -22,8 +26,11 @@
 		wrapper = document.getElementById('wrapper');
 
 	if (!wrapper) return;
-	if (!window.matchMedia('(min-width: 737px)').matches) return;
 	if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+	// Desktop: Broschüre klappt auf. Handy: Karte zoomt heran.
+	var wide = window.matchMedia('(min-width: 737px)').matches,
+		root = document.documentElement;
 
 	var panels = Array.prototype.filter.call(wrapper.children, function (el) {
 		return el.classList.contains('panel');
@@ -40,10 +47,47 @@
 	leaves.forEach(function (leaf) { leaf.classList.add('intro-leaf'); });
 	rest.forEach(function (panel) { panel.classList.add('intro-rest'); });
 
-	// Karte horizontal in die Fenstermitte schieben.
+	// Handy: Schnittmarken als eigenes Element, weil die Karte Ueberstehendes
+	// abschneidet und beim Zoomen skaliert wird.
+	var marks = null;
+	if (!wide) {
+		marks = document.createElement('div');
+		marks.className = 'intro-marks';
+		marks.setAttribute('aria-hidden', 'true');
+		body.appendChild(marks);
+	}
+
+	function pageTop(el) {
+		var y = 0;
+		for (; el; el = el.offsetParent) y += el.offsetTop;
+		return y;
+	}
+
+	// Desktop: Karte horizontal in die Fenstermitte schieben.
+	// Handy: Massstab und Lage berechnen, in denen die Karte klein und mittig
+	// im Fenster liegt (--m-scale, --m-ty), dazu den Rahmen der Schnittmarken.
 	function updateShift() {
-		var shift = (window.innerWidth - card.offsetWidth) / 2 - wrapper.offsetLeft;
-		document.documentElement.style.setProperty('--card-shift', Math.round(shift) + 'px');
+		if (wide) {
+			var shift = (window.innerWidth - card.offsetWidth) / 2 - wrapper.offsetLeft;
+			root.style.setProperty('--card-shift', Math.round(shift) + 'px');
+			return;
+		}
+
+		var vw = window.innerWidth,
+			vh = window.innerHeight,
+			w = card.offsetWidth,
+			h = card.offsetHeight,
+			scale = Math.min(0.6, (vh * 0.72) / h),      // hoechstens 72 % der Fensterhoehe
+			top = Math.max(20, (vh - h * scale) / 2),   // Oberkante der kleinen Karte im Fenster
+			MARK = 26;                                    // Abstand + Laenge der Marken, siehe intro.css
+
+		root.style.setProperty('--m-scale', scale.toFixed(4));
+		root.style.setProperty('--m-ty', Math.round(top - pageTop(card)) + 'px');
+
+		marks.style.left = Math.round((vw - w * scale) / 2 - MARK) + 'px';
+		marks.style.top = Math.round(top - MARK) + 'px';
+		marks.style.width = Math.round(w * scale + 2 * MARK) + 'px';
+		marks.style.height = Math.round(h * scale + 2 * MARK) + 'px';
 	}
 
 	if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -98,13 +142,26 @@
 		state = 'unfolding';
 
 		window.removeEventListener('resize', updateShift);
+
+		// Handy: Die Einblend-Animation der Karte haelt ihren Endzustand fest
+		// (fill: both). Solange sie am Element haengt, startet der Browser
+		// keinen Uebergang fuer transform - die Karte spraenge auf volle
+		// Groesse. Deshalb zuerst die Animation abschalten (gleiche Lage,
+		// jetzt aus der ruhenden Regel), Stil neu berechnen lassen, dann oeffnen.
+		if (!wide) {
+			body.classList.add('is-settled');
+			void card.offsetWidth;
+		}
+
 		body.classList.remove('is-card');
 		body.classList.add('is-unfolding');
 
-		var total = 1800; // "Ueber uns" 0.1s + 0.7s, danach Wrapper 0.8s + 0.9s (siehe intro.css)
+		// Desktop: "Ueber uns" 0.1s + 0.7s, danach Wrapper 0.8s + 0.9s.
+		// Handy: Zoom 0.9s, der Rest blendet bis 1.05s ein. (siehe intro.css)
+		var total = wide ? 1800 : 1150;
 		setTimeout(function () {
 			state = 'open';
-			body.classList.remove('is-unfolding');
+			body.classList.remove('is-unfolding', 'is-settled');
 			body.classList.add('is-open');
 			removeBlockers();
 		}, total);

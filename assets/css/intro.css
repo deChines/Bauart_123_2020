@@ -187,6 +187,148 @@ body:after {
 	margin-bottom: 0.5rem;
 }
 
+/* ------------------------------------------------------------------
+   Handy: Visitenkarte zoomt heran
+
+   Gleiche Karte wie am Desktop - klein, mittig, mit Schatten und
+   Schnittmarken auf dem Untergrund. Statt aufzuklappen waechst sie dann
+   von ihrer Oberkante aus auf die volle Breite (transform), und die
+   uebrigen Abschnitte blenden darunter ein. --m-scale und --m-ty setzt
+   assets/js/intro.js.
+   ------------------------------------------------------------------ */
+
+@media screen and (max-width: 736px) {
+
+	/* Solange die Karte steht oder zoomt, wird nicht gescrollt. */
+	body.is-card,
+	body.is-unfolding {
+		overflow: hidden;
+	}
+
+	/* Der Wrapper selbst wird nicht eingeblendet oder verschoben (Template),
+	   das uebernimmt die Karte. Sein Schatten kommt erst wieder, wenn alles steht. */
+	body.is-card #wrapper,
+	body.is-preload.is-card #wrapper,
+	body.is-unfolding #wrapper {
+		transform: none;
+		opacity: 1;
+		transition: none;
+		box-shadow: none;
+	}
+
+	#wrapper > .intro-card {
+		transform-origin: 50% 0;
+		z-index: 2;   /* ueber den Abschnitten, die darunter einblenden */
+		transition:
+			transform 0.9s var(--intro-ease),
+			border-radius 0.9s var(--intro-ease),
+			box-shadow 0.9s ease-in;   /* Schatten bleibt, bis die Karte fast anliegt */
+	}
+
+	/* Schatten und Radius sind durch den Massstab geteilt, damit sie an der
+	   verkleinerten Karte so aussehen wie am Desktop. */
+	body.is-card #wrapper > .intro-card {
+		transform: translateY(var(--m-ty, 0px)) scale(var(--m-scale, 1));
+		border-radius: calc(var(--card-radius) / var(--m-scale, 1));
+		box-shadow:
+			0 calc(40px / var(--m-scale, 1)) calc(70px / var(--m-scale, 1)) calc(-20px / var(--m-scale, 1)) rgba(30, 28, 35, 0.45),
+			0 calc(22px / var(--m-scale, 1)) calc(34px / var(--m-scale, 1)) calc(-22px / var(--m-scale, 1)) rgba(30, 28, 35, 0.35),
+			0 0 calc(26px / var(--m-scale, 1)) rgba(30, 28, 35, 0.16);
+		animation: intro-card-in-m 0.9s cubic-bezier(0.23, 1, 0.32, 1) both;
+		transition: none;
+		will-change: transform;
+	}
+
+	/* Wie am Desktop: bis zum Start der Animation unsichtbar, sonst erscheint
+	   die Karte erst ruhend und faehrt dann ein. */
+	body.is-preload.is-card #wrapper > .intro-card {
+		opacity: 0;
+	}
+
+	/* Direkt vor dem Zoom schaltet intro.js die Einblend-Animation ab; die
+	   Karte bleibt durch die Regel oben an derselben Stelle. Ohne das startet
+	   der Uebergang fuer transform nicht. */
+	body.is-card.is-settled #wrapper > .intro-card {
+		animation: none;
+	}
+
+	@keyframes intro-card-in-m {
+		0% {
+			opacity: 0;
+			transform: translateY(calc(var(--m-ty, 0px) + 28px)) scale(calc(var(--m-scale, 1) * 0.96));
+		}
+		100% {
+			opacity: 1;
+			transform: translateY(var(--m-ty, 0px)) scale(var(--m-scale, 1));
+		}
+	}
+
+	/* Die uebrigen Abschnitte: waehrend der Karte unsichtbar, danach weich da. */
+	#wrapper > .intro-leaf,
+	#wrapper > .intro-rest {
+		transition: opacity 0.6s ease-out 0.45s;
+	}
+
+	body.is-card #wrapper > .intro-leaf,
+	body.is-card #wrapper > .intro-rest {
+		opacity: 0;
+		pointer-events: none;
+		transition: none;
+	}
+
+	.header {
+		transition: opacity 0.4s ease-out;
+	}
+
+	body.is-card .header,
+	body.is-unfolding .header {
+		opacity: 0;
+	}
+
+	/* Schnittmarken: eigenes Element um die kleine Karte (Lage setzt intro.js).
+	   Acht kurze Linien in Verlaengerung der Kartenkanten. */
+	.intro-marks {
+		--crop: rgba(46, 43, 55, 0.4);
+		--len: 16px;
+		--o: 26px;   /* Abstand 10px + Laenge 16px, gleich MARK in intro.js */
+		position: fixed;
+		z-index: 1;
+		pointer-events: none;
+		background-image:
+			linear-gradient(var(--crop), var(--crop)), linear-gradient(var(--crop), var(--crop)),
+			linear-gradient(var(--crop), var(--crop)), linear-gradient(var(--crop), var(--crop)),
+			linear-gradient(var(--crop), var(--crop)), linear-gradient(var(--crop), var(--crop)),
+			linear-gradient(var(--crop), var(--crop)), linear-gradient(var(--crop), var(--crop));
+		background-repeat: no-repeat;
+		background-size:
+			1px var(--len), var(--len) 1px,
+			1px var(--len), var(--len) 1px,
+			1px var(--len), var(--len) 1px,
+			1px var(--len), var(--len) 1px;
+		background-position:
+			left var(--o) top 0,      left 0 top var(--o),
+			right var(--o) top 0,     right 0 top var(--o),
+			left var(--o) bottom 0,   left 0 bottom var(--o),
+			right var(--o) bottom 0,  right 0 bottom var(--o);
+		opacity: 0;
+		transition: opacity 0.25s ease-out;
+	}
+
+	body.is-card:not(.is-preload) .intro-marks {
+		opacity: 1;
+		transition: opacity 0.8s ease-out 0.7s;
+	}
+
+}
+
+@media screen and (min-width: 737px) {
+
+	.intro-marks {
+		display: none;
+	}
+
+}
+
 @media (prefers-reduced-motion: reduce) {
 
 	#wrapper,
