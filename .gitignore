@@ -7,3 +7,6 @@ images/wetransfer*/
 wetransfer*.zip
 
 .DS_Store
+
+# Temporaere Team-Bilder (Originale liegen in images/gallery/team/)
+images/temp team fotos/

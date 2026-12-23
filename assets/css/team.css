@@ -118,3 +118,44 @@
 		}
 
 }
+
+/* ------------------------------------------------------------------
+   Vorlaeufig: Wichtel-Illustrationen statt Fotos (Klasse team-wichtel).
+   Vier schmale Hochformate in einer Reihe; ganz sichtbar statt
+   beschnitten, in Farbe, frei auf dem weissen Grund.
+   ------------------------------------------------------------------ */
+
+.team-gallery.team-wichtel {
+	grid-template-columns: repeat(4, 9.5rem);
+	grid-template-rows: minmax(0, 1fr);
+	gap: 1rem 1.5rem;
+}
+
+	.team-wichtel .team-photo {
+		background-color: transparent;
+	}
+
+		.team-wichtel .team-photo img {
+			object-fit: contain;
+			object-position: 50% 100%;   /* alle stehen auf derselben Linie */
+			filter: none;
+		}
+
+		@media (hover: hover) and (pointer: fine) {
+			.team-wichtel .team-photo:hover img {
+				transform: translateY(-4px) rotate(-1.5deg);
+			}
+		}
+
+@media screen and (max-width: 736px) {
+
+	.team-gallery.team-wichtel {
+		grid-template-columns: 1fr 1fr;
+		grid-template-rows: auto;
+	}
+
+		.team-wichtel .team-photo {
+			aspect-ratio: 3 / 5;
+		}
+
+}
