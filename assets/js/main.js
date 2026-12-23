@@ -307,6 +307,68 @@
 
 					};
 
+				// Weiches Scrollen: ein Mausrad liefert pro Raste einen grossen
+				// Sprung (rund 100 px). Statt sofort dorthin zu springen, wird ein
+				// Ziel gesetzt und die Seite gleitet Bild fuer Bild darauf zu.
+				// Trackpads liefern viele kleine Schritte und sind schon weich;
+				// die werden direkt uebernommen, damit sie nicht nachziehen.
+					var	EASE_MS = 120,     // Zeitkonstante: kleiner = direkter, groesser = weicher
+						SMALL_STEP = 40,   // darunter gilt ein Schritt als Trackpad
+						reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+						target = null,
+						pos = 0,
+						lastSet = 0,
+						lastTime = 0,
+						rafId = null;
+
+					var maxScroll = function() {
+						return Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+					};
+
+					var stopGlide = function() {
+						if (rafId !== null)
+							window.cancelAnimationFrame(rafId);
+						rafId = null;
+						target = null;
+					};
+
+					var glide = function(now) {
+
+						rafId = null;
+
+						if (target === null)
+							return;
+
+						// Hat etwas anderes gescrollt (Ziehen, Tastatur, Link)? Abbrechen.
+							if (Math.abs($document.scrollLeft() - lastSet) > 2) {
+								stopGlide();
+								return;
+							}
+
+						var	dt = Math.min(now - lastTime, 50),
+							diff = target - pos;
+
+						lastTime = now;
+
+						if (Math.abs(diff) < 0.5)
+							pos = target;
+						else
+							pos += diff * (1 - Math.exp(-dt / EASE_MS));
+
+						$document.scrollLeft(pos);
+						lastSet = $document.scrollLeft();
+
+						// Angekommen, oder die Seite laesst sich nicht weiter bewegen.
+							if (pos === target
+							||	Math.abs(lastSet - pos) > 2) {
+								target = null;
+								return;
+							}
+
+						rafId = window.requestAnimationFrame(glide);
+
+					};
+
 				// Wheel event.
 					$body.on('wheel', function(event) {
 
@@ -325,12 +387,36 @@
 							var	n = normalizeWheel(event.originalEvent),
 								x = (n.pixelX != 0 ? n.pixelX : n.pixelY),
 								delta = Math.min(Math.abs(x), 150) * settings.scrollWheel.factor,
-								direction = x > 0 ? 1 : -1;
+								direction = x > 0 ? 1 : -1,
+								current = $document.scrollLeft();
 
-						// Scroll page.
-							$document.scrollLeft($document.scrollLeft() + (delta * direction));
+						// Kleine Schritte (Trackpad) und reduzierte Bewegung: direkt.
+							if (reduced
+							||	(target === null && Math.abs(x) < SMALL_STEP)) {
+								stopGlide();
+								$document.scrollLeft(current + (delta * direction));
+								return;
+							}
+
+						// Neues Ziel: auf das laufende Ziel aufaddieren, damit schnelles
+						// Drehen nicht verschluckt wird.
+							if (target === null
+							||	Math.abs(current - lastSet) > 2) {
+								pos = current;
+								lastSet = current;
+								target = current;
+								lastTime = window.performance.now();
+							}
+
+							target = Math.max(0, Math.min(maxScroll(), target + (delta * direction)));
+
+							if (rafId === null)
+								rafId = window.requestAnimationFrame(glide);
 
 					});
+
+				// Ziehen oder Tippen uebernimmt sofort.
+					$window.on('mousedown touchstart keydown', stopGlide);
 
 			})();
 
