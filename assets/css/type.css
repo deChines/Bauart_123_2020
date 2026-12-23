@@ -199,3 +199,11 @@ a:hover {
 	}
 
 }
+
+/* Zeilenumbrueche, die nur in der breiten Ansicht gesetzt sind (z. B. in
+   "Ueber uns"). Auf dem Handy laeuft der Text frei weiter. */
+@media screen and (max-width: 736px) {
+
+	br.nur-desktop { display: none; }
+
+}
