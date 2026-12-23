@@ -141,8 +141,36 @@
 
 		.team-wichtel .team-photo img {
 			object-fit: contain;
-			object-position: 50% 100%;   /* alle stehen auf derselben Linie */
+			object-position: 50% 100%;   /* Rueckfall fuer alte Browser: Bildunterkanten auf einer Linie */
 			filter: none;
+		}
+
+		/* Jeder Wichtel wird ueber seine Bildbreite gesetzt statt in die Zelle
+		   eingepasst: so haengt die Groesse nicht mehr vom Bildformat ab, und
+		   die Fuesse stehen auf einer gemeinsamen Linie (0.1 Einheiten ueber
+		   dem Zellenboden), auch wenn ein Bart tiefer haengt als die Schuhe.
+		   Einheit --u = Zellenbreite, oder weniger, wenn die Zelle zu niedrig
+		   ist (1.88 = hoechster Wichtel samt Abstand, in Zellenbreiten).
+		   --k, --f und --fy stehen pro Bild in index.html. */
+		@supports (width: 1cqw) {
+
+			.team-wichtel .team-photo {
+				position: relative;
+				overflow: visible;      /* ein vergroesserter Wichtel darf leicht ueberstehen */
+				container-type: size;
+			}
+
+				.team-wichtel .team-photo img {
+					--u: min(100cqw, 100cqh / 1.88);
+					position: absolute;
+					left: 50%;
+					bottom: calc(var(--u) * (0.1 - var(--f, 0.114) * var(--k, 1)));
+					width: calc(var(--u) * var(--k, 1));
+					height: auto;
+					translate: -50% 0;
+					transform-origin: 50% var(--fy, 100%);   /* kippt um die Fuesse */
+				}
+
 		}
 
 		@media (hover: hover) and (pointer: fine) {
@@ -156,7 +184,7 @@
 		   so laesst es sich beliebig oft wiederholen. */
 		.team-wichtel .team-photo.is-tilt img {
 			animation: wichtel-tilt 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
-			transform-origin: 50% 100%;   /* kippt um die Fuesse */
+			transform-origin: 50% var(--fy, 100%);   /* kippt um die Fuesse */
 		}
 
 		@keyframes wichtel-tilt {

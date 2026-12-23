@@ -98,7 +98,8 @@
 
 	var state = 'card',
 		readyAt = Infinity,   // Zeitpunkt, ab dem die Karte "gelandet" ist
-		openTimer = null;
+		openTimer = null,
+		scrollAfterOpen = null;   // Link, der nach dem Oeffnen noch ausgeloest wird (Handy)
 
 	// Die Einblend-Animation der Karte startet, sobald "is-preload" vom Body
 	// verschwindet. main.js macht das erst nach window.load, also erst wenn auch
@@ -164,6 +165,7 @@
 			body.classList.remove('is-unfolding', 'is-settled');
 			body.classList.add('is-open');
 			removeBlockers();
+			if (scrollAfterOpen) scrollAfterOpen.click();
 		}, total);
 	}
 
@@ -192,7 +194,13 @@
 	function onClick(e) {
 		if (isTool(e)) return;
 		var a = e.target.closest && e.target.closest('a[href^="#"]');
-		if (a) e.preventDefault(); // "Next"-Pfeil: nicht scrollen, nur aufklappen
+		if (a) {
+			e.preventDefault(); // "Next"-Pfeil: erst aufklappen, nicht sofort scrollen
+			// Handy: der Pfeil zeigt nach unten. Nach dem Heranzoomen deshalb
+			// weiter zum Ziel scrollen (main.js). Am Desktop legt das Aufklappen
+			// "Ueber uns" schon neben die Karte, dort reicht das.
+			if (!wide) scrollAfterOpen = a;
+		}
 		e.stopPropagation();
 		open();
 	}

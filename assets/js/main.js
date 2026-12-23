@@ -698,15 +698,20 @@
 					event.stopPropagation();
 
 				// Calculate x, y.
+				// Das Ziel wird an den Anfang gestellt statt in die Mitte: auf dem
+				// Handy an die Oberkante des Fensters, am Desktop an den linken
+				// Fensterrand. Beim Zentrieren blieb die Seite auf breiten
+				// Bildschirmen einfach stehen, weil "Ueber uns" dort schon in der
+				// Mitte liegt.
 					if (breakpoints.active('<=small')) {
 
-						x = $target.offset().top - (Math.max(0, $window.height() - $target.outerHeight()) / 2);
+						x = Math.max(0, $target.offset().top);
 						y = { scrollTop: x };
 
 					}
 					else {
 
-						x = $target.offset().left - (Math.max(0, $window.width() - $target.outerWidth()) / 2);
+						x = Math.max(0, $target.offset().left);
 						y = { scrollLeft: x };
 
 					}
