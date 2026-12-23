@@ -52,8 +52,14 @@
 
 	.jubi-ring text {
 		font-family: "michroma", "daxbold", sans-serif;
-		font-size: 7.4px;
+		font-size: 8.4px;
+		letter-spacing: 1.1px;   /* zwei Woerter statt eines vollen Rings: etwas groesser und weiter */
 		fill: #2e2b37;
+	}
+
+	.jubi-ring .jubi-punkt {
+		fill: #2e2b37;
+		opacity: 0.55;
 	}
 
 	.jubi-ring .jubi-accent {

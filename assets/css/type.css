@@ -175,3 +175,25 @@ a:hover {
 	height: 32rem;
 	border: 0;
 }
+
+/* ------------------------------------------------------------------
+   Packen und Schieben: die Broschuere laesst sich am Desktop mit der Maus
+   greifen und seitwaerts ziehen (main.js). Die Hand zeigt das an - frueher
+   erschien sie nur in den Randzonen, die jetzt abgeschaltet sind. Links,
+   Knoepfe und Bildkacheln behalten ihren Zeiger.
+   ------------------------------------------------------------------ */
+
+@media screen and (min-width: 737px) and (hover: hover) and (pointer: fine) {
+
+	/* nicht waehrend Visitenkarte und Aufklappen: dort oeffnet jeder Klick */
+	/* :where() haelt die Regel schwach, damit "grabbing" beim Ziehen gewinnt */
+	:where(body:not(.is-card):not(.is-unfolding)) #wrapper {
+		cursor: grab;
+	}
+
+	#wrapper.is-dragging,
+	#wrapper.is-dragging * {
+		cursor: grabbing;
+	}
+
+}

@@ -174,10 +174,13 @@
 						<!-- Panel (Banner) -->
 							<section class="panel banner right">
 								<!-- Jubilaeums-Siegel mit Mirror Cube (assets/css/jubilaeum.css) -->
-								<div class="jubi" role="img" aria-label="20 Jahre bauart 123">
+								<div class="jubi" role="img" aria-label="20 Jahre Jubiläum">
 									<svg class="jubi-ring" viewBox="0 0 100 100" aria-hidden="true">
 										<defs><path id="jubi-kreis" d="M50,50 m-38.5,0 a38.5,38.5 0 1,1 77,0 a38.5,38.5 0 1,1 -77,0" /></defs>
-										<text><textPath href="#jubi-kreis" textLength="239" lengthAdjust="spacing"><tspan class="jubi-accent">20 JAHRE</tspan> · BAUART 123 · <tspan class="jubi-accent">20 JAHRE</tspan> · JUBILÄUM ·</textPath></text>
+										<!-- Zwei Woerter, die sich gegenueberstehen (oben und unten auf dem Kreis), dazwischen je ein Punkt -->
+										<text text-anchor="middle"><textPath href="#jubi-kreis" startOffset="25%" class="jubi-accent">20 JAHRE</textPath></text>
+										<text text-anchor="middle"><textPath href="#jubi-kreis" startOffset="75%">JUBILÄUM</textPath></text>
+										<circle class="jubi-punkt" cx="8.4" cy="50" r="1" /><circle class="jubi-punkt" cx="91.6" cy="50" r="1" />
 									</svg>
 									<div class="jubi-scene" aria-hidden="true">
 										<div class="jubi-cube"></div>
@@ -205,7 +208,7 @@
 									<h2 class="major">Über uns</h2>
 									<p>Seit 2002 begleiten wir unsere Bauherrschaften von der ersten Idee bis zur Schlüsselübergabe.
 										Architektur bedeutet für uns weit mehr als das Entwerfen von Gebäuden: Sie steht für präzise Planung, individuell abgestimmte Gestaltung, höchste Ausführungsqualität sowie wirtschaftliche und nachhaltige Lösungen.<br><br>
-										Innovation ist uns steter Antrieb, Projekte ganzheitlich zu denken und mit Weitblick zu entwickeln.
+										Wir hinterfragen Bestehendes, denken ganzheitlich und schaffen Raum für innovative Lösungen.
 										Getragen wird unsere Arbeit von Werten, die uns am Herzen liegen: Ehrlichkeit, Vertrauen, Respekt und finanzielle Integrität.
 										Sie prägen jede Zusammenarbeit und machen seit über 20 Jahren das aus, was wir unsere Bau Art nennen.</p>
 								</div>
@@ -369,7 +372,7 @@
 							<!-- Panel MAP-->
 							<section class="panel map">
 								<div class="content span-3">
-									<div style="height: 100%"><iframe class="karte" title="Karte: bauart 123 AG, Werner-Weber-Strasse 11, 8630 Rüti" width="100%" height="100%" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" src="https://maps.google.com/maps?width=100%25&amp;height=100%25&amp;hl=en&amp;q=Werner-Weber-Strasse%2011+(Bauart%20123)&amp;t=&amp;z=18&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"></iframe></div>
+									<div style="height: 100%"><iframe class="karte" title="Karte: bauart 123 AG, Werner-Weber-Strasse 11, 8630 Rüti" width="100%" height="100%" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" src="https://maps.google.com/maps?width=100%25&amp;height=100%25&amp;hl=de&amp;q=bauart%20123%20AG%2C%20Werner-Weber-Strasse%2011%2C%208630%20R%C3%BCti&amp;t=&amp;z=18&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"></iframe></div>
 									</div>
 							</section>
 
