@@ -6,14 +6,13 @@ window.PROJEKTE = [
     "title": "Neubau, EFH, Stäfa",
     "images": [
       "images/web/projekte/01 Neubau, EFH, Stäfa/0_M3245306.jpg",
-      "images/web/projekte/01 Neubau, EFH, Stäfa/Etzelstrasse 1.jpg",
       "images/web/projekte/01 Neubau, EFH, Stäfa/Etzelstrasse 2.jpg",
+      "images/web/projekte/01 Neubau, EFH, Stäfa/Etzelstrasse 4-1.jpg",
       "images/web/projekte/01 Neubau, EFH, Stäfa/Etzelstrasse 4.jpg",
       "images/web/projekte/01 Neubau, EFH, Stäfa/M3245308.jpg",
       "images/web/projekte/01 Neubau, EFH, Stäfa/M3245310.jpg",
       "images/web/projekte/01 Neubau, EFH, Stäfa/M3245313.jpg",
       "images/web/projekte/01 Neubau, EFH, Stäfa/M3245320.jpg",
-      "images/web/projekte/01 Neubau, EFH, Stäfa/M3245327.jpg",
       "images/web/projekte/01 Neubau, EFH, Stäfa/M3245344.jpg"
     ]
   },
@@ -63,8 +62,8 @@ window.PROJEKTE = [
     "images": [
       "images/web/projekte/04 Neubau, MFH, Stäfa/0.jpg",
       "images/web/projekte/04 Neubau, MFH, Stäfa/M3245234.jpg",
+      "images/web/projekte/04 Neubau, MFH, Stäfa/M3245239.jpg",
       "images/web/projekte/04 Neubau, MFH, Stäfa/M3245240.jpg",
-      "images/web/projekte/04 Neubau, MFH, Stäfa/M3245249.jpg",
       "images/web/projekte/04 Neubau, MFH, Stäfa/M3245263.jpg",
       "images/web/projekte/04 Neubau, MFH, Stäfa/M3245273.jpg",
       "images/web/projekte/04 Neubau, MFH, Stäfa/M3245274.jpg",
@@ -78,7 +77,6 @@ window.PROJEKTE = [
       "images/web/projekte/05 Neubau, EFH, Ermenswil/0.jpg",
       "images/web/projekte/05 Neubau, EFH, Ermenswil/M3245470.jpg",
       "images/web/projekte/05 Neubau, EFH, Ermenswil/M3245477.jpg",
-      "images/web/projekte/05 Neubau, EFH, Ermenswil/M3245484.jpg",
       "images/web/projekte/05 Neubau, EFH, Ermenswil/M3245496.jpg",
       "images/web/projekte/05 Neubau, EFH, Ermenswil/M3245537.jpg",
       "images/web/projekte/05 Neubau, EFH, Ermenswil/M3245548.jpg",

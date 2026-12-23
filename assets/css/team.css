@@ -182,3 +182,43 @@
 		}
 
 }
+
+/* ------------------------------------------------------------------
+   Buerofoto: eigene Seite der Broschuere direkt nach "Ueber uns".
+   Am Desktop fuellt es die ganze Hoehe und wird seitlich beschnitten
+   (das Foto ist 16:9, die Seite schmaler). Auf dem Handy steht es
+   unbeschnitten in voller Breite unter dem Text.
+   ------------------------------------------------------------------ */
+
+.panel.buero {
+	background-color: #1c1c1c;   /* Ton des Fotos, falls es noch laedt */
+}
+
+	.buero-bild {
+		width: 40rem;
+		height: 100%;
+		margin: 0;
+	}
+
+		.buero-bild img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			object-position: 45% 50%;   /* Modelle und Arbeitsplaetze bleiben im Bild */
+			-webkit-user-drag: none;
+			user-select: none;
+			-webkit-user-select: none;
+			-webkit-touch-callout: none;
+		}
+
+@media screen and (max-width: 736px) {
+
+	.buero-bild {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 16 / 9;
+	}
+
+}
+

@@ -1,0 +1,110 @@
+/*
+	Varianten zur Ansicht: drei Untergruende und drei Schattenstaerken der
+	Broschuere, umschaltbar ueber die kleine Leiste unten rechts
+	(assets/js/varianten.js setzt die Klassen auf <html>).
+
+	Ohne Klasse gilt der Stand aus untergrund.css und intro.css. Sobald die
+	Entscheidung gefallen ist, die gewaehlten Werte dorthin uebernehmen und
+	diese Datei samt varianten.js wieder entfernen.
+*/
+
+/* ---------- Hintergrund 2: Muster der Visitenkarte, viel heller ---------- */
+
+html.bg-muster {
+	--bg-paper: #ffffff;
+	background-color: #ffffff;
+}
+
+	/* Dasselbe Punktmuster wie auf der Karte (images/dotted.png), darueber ein
+	   weisser Schleier. Kein Raster, kein Mitlaufen: ein 4px-Muster flimmert,
+	   wenn es sich bewegt. */
+	html.bg-muster body:after {
+		background-color: #ffffff;
+		background-image:
+			linear-gradient(rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.68)),
+			url("../../images/dotted.png");
+		background-size: auto, auto;
+		background-position: 0 0, 0 0;
+		background-repeat: repeat, repeat;
+		-webkit-mask-image: none;
+		mask-image: none;
+	}
+
+/* ---------- Hintergrund 3: weisses Raster auf Anthrazit ---------- */
+
+html.bg-dunkel {
+	--bg-paper: #2b2b2b;
+	--bg-line: rgba(255, 255, 255, 0.028);
+	--bg-line-strong: rgba(255, 255, 255, 0.055);
+	--bg-light: rgba(255, 255, 255, 0.06);
+	--crop: rgba(255, 255, 255, 0.55);
+	--band-rgb: 0, 0, 0;
+	/* Auf dunklem Grund braucht der Schatten der Karte Schwarz, sonst
+	   verschwindet er. */
+	--card-shadow:
+		0 40px 70px -20px rgba(0, 0, 0, 0.7),
+		0 22px 34px -22px rgba(0, 0, 0, 0.55),
+		0 0 26px rgba(0, 0, 0, 0.35),
+		0 1px 2px rgba(0, 0, 0, 0.3);
+	background-color: #2b2b2b;
+}
+
+	html.bg-dunkel .intro-marks {
+		--crop: rgba(255, 255, 255, 0.55);
+	}
+
+/* ---------- Schatten der Broschuere ---------- */
+
+html {
+	--band-rgb: 46, 43, 55;
+}
+
+@media screen and (min-width: 737px) {
+
+	/* Stufe 1 auf Anthrazit: gleiche Form wie in intro.css, nur schwarz. */
+	html.bg-dunkel #wrapper::before {
+		box-shadow:
+			0 2rem 4rem 0.25rem rgba(var(--band-rgb), 0.575),
+			0 0 2.25rem rgba(var(--band-rgb), 0.26);
+	}
+
+	/* Stufe 2: staerker. Oben weiterhin schwaecher als unten und seitlich. */
+	html.schatten-2 #wrapper::before {
+		box-shadow:
+			0 2.25rem 4.5rem 0.5rem rgba(var(--band-rgb), 0.72),
+			0 0 2.75rem 0.1rem rgba(var(--band-rgb), 0.38);
+	}
+
+	/* Stufe 3: noch staerker, mit einer dritten, nahen Schicht. */
+	html.schatten-3 #wrapper::before {
+		box-shadow:
+			0 2.5rem 5.5rem 0.9rem rgba(var(--band-rgb), 0.86),
+			0 0 3.25rem 0.3rem rgba(var(--band-rgb), 0.52),
+			0 0.6rem 1.2rem rgba(var(--band-rgb), 0.3);
+	}
+
+}
+
+/* ---------- Die Leiste (Inhalt und Aussehen im Shadow DOM) ---------- */
+
+.varianten {
+	position: fixed;
+	right: 16px;
+	bottom: 16px;
+	z-index: 11000;   /* ueber der Broschuere, unter der Bildansicht */
+}
+
+@media screen and (max-width: 736px) {
+
+	.varianten {
+		right: 10px;
+		bottom: 10px;
+	}
+
+}
+
+@media print {
+
+	.varianten { display: none; }
+
+}

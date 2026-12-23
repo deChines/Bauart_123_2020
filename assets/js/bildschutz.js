@@ -11,7 +11,7 @@
 (function () {
 	'use strict';
 
-	var PROTECTED = '.pj-tile, .pj-lightbox, .team-photo';
+	var PROTECTED = '.pj-tile, .pj-lightbox, .team-photo, .buero-bild';
 
 	function guard(event) {
 		var t = event.target;

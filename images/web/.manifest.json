@@ -6,15 +6,15 @@
    3755304,
    "images/web/projekte/01 Neubau, EFH, St\u00e4fa/0_M3245306.jpg"
   ],
-  "images/gallery/projekte/01 Neubau, EFH, St\u00e4fa/Etzelstrasse 1.jpg": [
-   1790941233,
-   2679734,
-   "images/web/projekte/01 Neubau, EFH, St\u00e4fa/Etzelstrasse 1.jpg"
-  ],
   "images/gallery/projekte/01 Neubau, EFH, St\u00e4fa/Etzelstrasse 2.jpg": [
    1790941233,
    1271797,
    "images/web/projekte/01 Neubau, EFH, St\u00e4fa/Etzelstrasse 2.jpg"
+  ],
+  "images/gallery/projekte/01 Neubau, EFH, St\u00e4fa/Etzelstrasse 4-1.webp": [
+   1798055824,
+   186958,
+   "images/web/projekte/01 Neubau, EFH, St\u00e4fa/Etzelstrasse 4-1.jpg"
   ],
   "images/gallery/projekte/01 Neubau, EFH, St\u00e4fa/Etzelstrasse 4.jpg": [
    1790941233,
@@ -40,11 +40,6 @@
    1790941233,
    3388139,
    "images/web/projekte/01 Neubau, EFH, St\u00e4fa/M3245320.jpg"
-  ],
-  "images/gallery/projekte/01 Neubau, EFH, St\u00e4fa/M3245327.jpg": [
-   1790941233,
-   3332651,
-   "images/web/projekte/01 Neubau, EFH, St\u00e4fa/M3245327.jpg"
   ],
   "images/gallery/projekte/01 Neubau, EFH, St\u00e4fa/M3245344.jpg": [
    1790941233,
@@ -192,8 +187,8 @@
    "images/web/projekte/03 Umbau, Herrliberg/M3245233.jpg"
   ],
   "images/gallery/projekte/04 Neubau, MFH, St\u00e4fa/0.jpg": [
-   1796840642,
-   4288198,
+   1798054750,
+   727473,
    "images/web/projekte/04 Neubau, MFH, St\u00e4fa/0.jpg"
   ],
   "images/gallery/projekte/04 Neubau, MFH, St\u00e4fa/M3245234.jpg": [
@@ -201,15 +196,15 @@
    3096600,
    "images/web/projekte/04 Neubau, MFH, St\u00e4fa/M3245234.jpg"
   ],
+  "images/gallery/projekte/04 Neubau, MFH, St\u00e4fa/M3245239.jpg": [
+   1790941233,
+   3338055,
+   "images/web/projekte/04 Neubau, MFH, St\u00e4fa/M3245239.jpg"
+  ],
   "images/gallery/projekte/04 Neubau, MFH, St\u00e4fa/M3245240.jpg": [
    1790941233,
    3220784,
    "images/web/projekte/04 Neubau, MFH, St\u00e4fa/M3245240.jpg"
-  ],
-  "images/gallery/projekte/04 Neubau, MFH, St\u00e4fa/M3245249.jpg": [
-   1790941233,
-   3338055,
-   "images/web/projekte/04 Neubau, MFH, St\u00e4fa/M3245249.jpg"
   ],
   "images/gallery/projekte/04 Neubau, MFH, St\u00e4fa/M3245263.jpg": [
    1790941233,
@@ -245,11 +240,6 @@
    1798040943,
    2028432,
    "images/web/projekte/05 Neubau, EFH, Ermenswil/M3245477.jpg"
-  ],
-  "images/gallery/projekte/05 Neubau, EFH, Ermenswil/M3245484.jpg": [
-   1790941233,
-   3788589,
-   "images/web/projekte/05 Neubau, EFH, Ermenswil/M3245484.jpg"
   ],
   "images/gallery/projekte/05 Neubau, EFH, Ermenswil/M3245496.jpg": [
    1790941233,
@@ -370,6 +360,11 @@
    1796830560,
    2446596,
    "images/web/team/dinello.jpg"
+  ],
+  "images/gallery/team/office.webp": [
+   1798055322,
+   205652,
+   "images/web/team/office.jpg"
   ],
   "images/gallery/team/wichtel-01-tanisha.png": [
    1798038912,
