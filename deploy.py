@@ -130,6 +130,14 @@ def forget_password(conf):
 
 # ---------- FTP ----------
 
+def tls_context():
+    """Zertifikat und Servername werden geprueft. Die Python-Installation von
+    python.org bringt keine eigene Liste vertrauenswuerdiger Stellen mit;
+    deshalb die von macOS nehmen (dieselbe, die curl verwendet)."""
+    cafile = "/etc/ssl/cert.pem" if Path("/etc/ssl/cert.pem").exists() else None
+    return ssl.create_default_context(cafile=cafile)
+
+
 class ReusingFTP_TLS(ftplib.FTP_TLS):
     """Viele FTP-Server (ProFTPD) verlangen, dass die Datenverbindung die
     TLS-Sitzung der Steuerverbindung weiterverwendet. ftplib tut das nicht
@@ -149,11 +157,7 @@ def connect(conf, pw):
         ftp.connect(conf["host"], int(conf.get("port", 21)), timeout=30)
         ftp.login(conf["user"], pw)
     else:
-        # Zertifikat und Servername werden geprueft. Die Python-Installation von
-        # python.org bringt keine eigene Liste vertrauenswuerdiger Stellen mit;
-        # deshalb die von macOS nehmen (dieselbe, die curl verwendet).
-        cafile = "/etc/ssl/cert.pem" if Path("/etc/ssl/cert.pem").exists() else None
-        ctx = ssl.create_default_context(cafile=cafile)
+        ctx = tls_context()
         ftp = ReusingFTP_TLS(context=ctx)
         ftp.connect(conf["host"], int(conf.get("port", 21)), timeout=30)
         try:
@@ -211,7 +215,7 @@ def check_live(conf, files):
         req = urllib.request.Request(url, headers={
             "Cache-Control": "no-cache",
             "User-Agent": "Mozilla/5.0 (Macintosh) bauart123-deploy"})
-        body = urllib.request.urlopen(req, timeout=20).read()
+        body = urllib.request.urlopen(req, timeout=20, context=tls_context()).read()
     except Exception as e:   # noqa: BLE001 - nur eine Kontrolle
         print(f"Kontrolle: {url} nicht erreichbar ({e}).")
         return
