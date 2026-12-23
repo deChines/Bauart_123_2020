@@ -143,8 +143,8 @@
 	/* Auf dem Handy ist das Logo groesser: kleineres Siegel, naeher an der
 	   Ecke, damit es das Logo nicht beruehrt. */
 	.panel > .jubi {
-		--jubi-size: 4.6rem;
-		--cube: 1.3rem;
+		--jubi-size: 6rem;
+		--cube: 1.7rem;
 		top: 0.75rem;
 		right: 0.75rem;
 	}

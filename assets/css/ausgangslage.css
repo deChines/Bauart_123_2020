@@ -251,13 +251,30 @@
 				right: 1.25rem;   /* buendig mit dem rechten Textrand */
 			}
 
-	/* Antwort klar von der Auswahl getrennt: Haarlinie und Luft darueber. */
+	/* Auf dem Handy steht die Antwort unter der Auswahl. Statt einer
+	   Trennlinie fuehrt ein duenner Pfeil nach unten dorthin (gleicher
+	   Strich wie die Pfeile in den Zeilen). */
 	.al-results {
 		width: auto;
-		margin: 2.25rem 1.75rem 0;
-		padding: 2.5rem 0 3.25rem;
-		border-top: 1px solid #e8e7e3;
+		margin: 1.5rem 1.75rem 0;
+		padding: 0 0 3.25rem;
 	}
+
+		.al-results::before {
+			content: '';
+			display: block;
+			width: 1.25rem;
+			height: 1.25rem;
+			margin: 0 auto 1.6rem;
+			background-color: #b3b0aa;
+			-webkit-mask: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 9L12 17L20 9' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
+			mask: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 9L12 17L20 9' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
+		}
+
+		/* Groesser, passend zum groesseren Fliesstext auf dem Handy */
+		.al-panel .al-option { font-size: 1.125rem; }
+		.al-cta { font-size: 1.05rem; }
+		.al-sia { font-size: 0.85rem; }
 
 		/* Fingerfreundlich: mindestens 44px hoch (am Desktop bleibt 0.4rem). */
 		.al-cta {

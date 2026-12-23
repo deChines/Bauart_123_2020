@@ -145,4 +145,14 @@ a:hover {
 		padding-bottom: 3.25rem;
 	}
 
+	/* Fliesstext: 18 statt 16 px. Die schmale, leichte Schrift wirkt auf dem
+	   Handy sonst zu klein. Kleingedrucktes zieht entsprechend mit. */
+	body {
+		font-size: 1.125rem;
+	}
+
+	.copyright {
+		font-size: 0.85rem;
+	}
+
 }
