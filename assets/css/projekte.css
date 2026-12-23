@@ -183,7 +183,9 @@
 		bottom: 1.25rem;
 		display: flex;
 		justify-content: center;
-		gap: 1.5rem;
+		flex-wrap: wrap;          /* auf schmalen Bildschirmen umbrechen statt ueberlaufen */
+		gap: 0.15rem 1.5rem;
+		padding: 0 1rem;
 		color: rgba(255, 255, 255, 0.85);
 		font-size: 0.9rem;
 		letter-spacing: 0.1em;
@@ -191,8 +193,15 @@
 		pointer-events: none;
 	}
 
-		.pj-lb-counter {
+		.pj-lb-counter,
+		.pj-lb-copy {
 			opacity: 0.6;
+		}
+
+		/* Urheberhinweis direkt am Bild, ohne Versalien */
+		.pj-lb-copy {
+			text-transform: none;
+			letter-spacing: 0.05em;
 		}
 
 body.pj-lightbox-open {
@@ -235,4 +244,29 @@ body.pj-lightbox-open {
 	.pj-lightbox .button.circle.pj-lb-prev { left: 0.5rem; }
 	.pj-lightbox .button.circle.pj-lb-next { right: 0.5rem; }
 
+}
+
+/* ------------------------------------------------------------------
+   Bildschutz (siehe assets/js/bildschutz.js und projekte.js)
+   Kein Ziehen, kein Markieren, kein "Bild sichern" beim langen Druecken
+   auf dem Handy.
+   ------------------------------------------------------------------ */
+
+.pj-tile img,
+.pj-lb-stage img,
+.team-photo img {
+	-webkit-user-drag: none;
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-touch-callout: none;
+}
+
+.pj-tile,
+.team-photo {
+	-webkit-touch-callout: none;
+}
+
+.pj-tile:focus-visible {
+	outline: 2px solid #ff850d;
+	outline-offset: -4px;
 }

@@ -1,5 +1,5 @@
 {
- "settings": "v2 p=2400/80 t=1600/80 l=800/64",
+ "settings": "v2 p=1600/80 t=1600/80 l=800/64",
  "files": {
   "images/gallery/projekte/01 Neubau, EFH, St\u00e4fa/0_M3245306.jpg": [
    1790941233,
@@ -41,20 +41,10 @@
    3388139,
    "images/web/projekte/01 Neubau, EFH, St\u00e4fa/M3245320.jpg"
   ],
-  "images/gallery/projekte/01 Neubau, EFH, St\u00e4fa/M3245326.jpg": [
-   1790941233,
-   3434562,
-   "images/web/projekte/01 Neubau, EFH, St\u00e4fa/M3245326.jpg"
-  ],
   "images/gallery/projekte/01 Neubau, EFH, St\u00e4fa/M3245327.jpg": [
    1790941233,
    3332651,
    "images/web/projekte/01 Neubau, EFH, St\u00e4fa/M3245327.jpg"
-  ],
-  "images/gallery/projekte/01 Neubau, EFH, St\u00e4fa/M3245335.jpg": [
-   1790941233,
-   3522114,
-   "images/web/projekte/01 Neubau, EFH, St\u00e4fa/M3245335.jpg"
   ],
   "images/gallery/projekte/01 Neubau, EFH, St\u00e4fa/M3245344.jpg": [
    1790941233,
@@ -71,30 +61,10 @@
    2585185,
    "images/web/projekte/02 EFH, Meilen/1_M3244229.jpg"
   ],
-  "images/gallery/projekte/02 EFH, Meilen/M3244058.jpg": [
-   1790941233,
-   3070336,
-   "images/web/projekte/02 EFH, Meilen/M3244058.jpg"
-  ],
-  "images/gallery/projekte/02 EFH, Meilen/M3244230.jpg": [
-   1790941233,
-   3102299,
-   "images/web/projekte/02 EFH, Meilen/M3244230.jpg"
-  ],
   "images/gallery/projekte/02 EFH, Meilen/M3244231.jpg": [
    1790941233,
    3043519,
    "images/web/projekte/02 EFH, Meilen/M3244231.jpg"
-  ],
-  "images/gallery/projekte/02 EFH, Meilen/M3244241.jpg": [
-   1790941233,
-   3131744,
-   "images/web/projekte/02 EFH, Meilen/M3244241.jpg"
-  ],
-  "images/gallery/projekte/02 EFH, Meilen/M3244243.jpg": [
-   1790941233,
-   4172928,
-   "images/web/projekte/02 EFH, Meilen/M3244243.jpg"
   ],
   "images/gallery/projekte/02 EFH, Meilen/M3244244.jpg": [
    1790941233,
@@ -130,26 +100,6 @@
    1790941233,
    3753434,
    "images/web/projekte/02 EFH, Meilen/M3244437.jpg"
-  ],
-  "images/gallery/projekte/02 EFH, Meilen/M3244440.jpg": [
-   1790941233,
-   2726501,
-   "images/web/projekte/02 EFH, Meilen/M3244440.jpg"
-  ],
-  "images/gallery/projekte/02 EFH, Meilen/M3244442.jpg": [
-   1790941233,
-   2319369,
-   "images/web/projekte/02 EFH, Meilen/M3244442.jpg"
-  ],
-  "images/gallery/projekte/02 EFH, Meilen/M3244449.jpg": [
-   1790941233,
-   2769265,
-   "images/web/projekte/02 EFH, Meilen/M3244449.jpg"
-  ],
-  "images/gallery/projekte/02 EFH, Meilen/M3244452.jpg": [
-   1790941233,
-   3394275,
-   "images/web/projekte/02 EFH, Meilen/M3244452.jpg"
   ],
   "images/gallery/projekte/02 EFH, Meilen/M3244454.jpg": [
    1790941233,
@@ -196,50 +146,15 @@
    8135015,
    "images/web/projekte/03 Umbau, Herrliberg/1.jpg"
   ],
-  "images/gallery/projekte/03 Umbau, Herrliberg/Bo\u0308lstrasse 1.jpg": [
-   1790941233,
-   3692601,
-   "images/web/projekte/03 Umbau, Herrliberg/Bo\u0308lstrasse 1.jpg"
-  ],
   "images/gallery/projekte/03 Umbau, Herrliberg/M3245112.jpg": [
    1790941233,
    3950517,
    "images/web/projekte/03 Umbau, Herrliberg/M3245112.jpg"
   ],
-  "images/gallery/projekte/03 Umbau, Herrliberg/M3245120.jpg": [
-   1790941233,
-   3606971,
-   "images/web/projekte/03 Umbau, Herrliberg/M3245120.jpg"
-  ],
-  "images/gallery/projekte/03 Umbau, Herrliberg/M3245123.jpg": [
-   1790941233,
-   3622901,
-   "images/web/projekte/03 Umbau, Herrliberg/M3245123.jpg"
-  ],
-  "images/gallery/projekte/03 Umbau, Herrliberg/M3245132.jpg": [
-   1790941233,
-   4287469,
-   "images/web/projekte/03 Umbau, Herrliberg/M3245132.jpg"
-  ],
-  "images/gallery/projekte/03 Umbau, Herrliberg/M3245144.jpg": [
-   1790941233,
-   4054768,
-   "images/web/projekte/03 Umbau, Herrliberg/M3245144.jpg"
-  ],
   "images/gallery/projekte/03 Umbau, Herrliberg/M3245153.jpg": [
    1790941233,
    4057875,
    "images/web/projekte/03 Umbau, Herrliberg/M3245153.jpg"
-  ],
-  "images/gallery/projekte/03 Umbau, Herrliberg/M3245193.jpg": [
-   1790941233,
-   4225905,
-   "images/web/projekte/03 Umbau, Herrliberg/M3245193.jpg"
-  ],
-  "images/gallery/projekte/03 Umbau, Herrliberg/M3245199.jpg": [
-   1790941233,
-   4275553,
-   "images/web/projekte/03 Umbau, Herrliberg/M3245199.jpg"
   ],
   "images/gallery/projekte/03 Umbau, Herrliberg/M3245210.jpg": [
    1790941233,
@@ -255,11 +170,6 @@
    1790941233,
    3134654,
    "images/web/projekte/03 Umbau, Herrliberg/M3245217.jpg"
-  ],
-  "images/gallery/projekte/03 Umbau, Herrliberg/M3245218.jpg": [
-   1790941233,
-   3422969,
-   "images/web/projekte/03 Umbau, Herrliberg/M3245218.jpg"
   ],
   "images/gallery/projekte/03 Umbau, Herrliberg/M3245224.jpg": [
    1790941233,
@@ -286,30 +196,15 @@
    4288198,
    "images/web/projekte/04 Neubau, MFH, St\u00e4fa/0.jpg"
   ],
-  "images/gallery/projekte/04 Neubau, MFH, St\u00e4fa/Chessibu\u0308hl 1.jpg": [
-   1790941233,
-   132862,
-   "images/web/projekte/04 Neubau, MFH, St\u00e4fa/Chessibu\u0308hl 1.jpg"
-  ],
   "images/gallery/projekte/04 Neubau, MFH, St\u00e4fa/M3245234.jpg": [
    1790941233,
    3096600,
    "images/web/projekte/04 Neubau, MFH, St\u00e4fa/M3245234.jpg"
   ],
-  "images/gallery/projekte/04 Neubau, MFH, St\u00e4fa/M3245235.jpg": [
-   1790941233,
-   3117635,
-   "images/web/projekte/04 Neubau, MFH, St\u00e4fa/M3245235.jpg"
-  ],
   "images/gallery/projekte/04 Neubau, MFH, St\u00e4fa/M3245240.jpg": [
    1790941233,
    3220784,
    "images/web/projekte/04 Neubau, MFH, St\u00e4fa/M3245240.jpg"
-  ],
-  "images/gallery/projekte/04 Neubau, MFH, St\u00e4fa/M3245241.jpg": [
-   1790941233,
-   3384814,
-   "images/web/projekte/04 Neubau, MFH, St\u00e4fa/M3245241.jpg"
   ],
   "images/gallery/projekte/04 Neubau, MFH, St\u00e4fa/M3245249.jpg": [
    1790941233,
@@ -321,16 +216,6 @@
    3386343,
    "images/web/projekte/04 Neubau, MFH, St\u00e4fa/M3245263.jpg"
   ],
-  "images/gallery/projekte/04 Neubau, MFH, St\u00e4fa/M3245269.jpg": [
-   1790941233,
-   4053456,
-   "images/web/projekte/04 Neubau, MFH, St\u00e4fa/M3245269.jpg"
-  ],
-  "images/gallery/projekte/04 Neubau, MFH, St\u00e4fa/M3245270.jpg": [
-   1790941233,
-   3899060,
-   "images/web/projekte/04 Neubau, MFH, St\u00e4fa/M3245270.jpg"
-  ],
   "images/gallery/projekte/04 Neubau, MFH, St\u00e4fa/M3245273.jpg": [
    1790941233,
    4303369,
@@ -340,36 +225,6 @@
    1790941233,
    3054766,
    "images/web/projekte/04 Neubau, MFH, St\u00e4fa/M3245274.jpg"
-  ],
-  "images/gallery/projekte/04 Neubau, MFH, St\u00e4fa/M3245276.jpg": [
-   1790941233,
-   2789831,
-   "images/web/projekte/04 Neubau, MFH, St\u00e4fa/M3245276.jpg"
-  ],
-  "images/gallery/projekte/04 Neubau, MFH, St\u00e4fa/M3245278.jpg": [
-   1790941233,
-   3273352,
-   "images/web/projekte/04 Neubau, MFH, St\u00e4fa/M3245278.jpg"
-  ],
-  "images/gallery/projekte/04 Neubau, MFH, St\u00e4fa/M3245286.jpg": [
-   1790941233,
-   3454723,
-   "images/web/projekte/04 Neubau, MFH, St\u00e4fa/M3245286.jpg"
-  ],
-  "images/gallery/projekte/04 Neubau, MFH, St\u00e4fa/M3245288.jpg": [
-   1790941233,
-   2699731,
-   "images/web/projekte/04 Neubau, MFH, St\u00e4fa/M3245288.jpg"
-  ],
-  "images/gallery/projekte/04 Neubau, MFH, St\u00e4fa/M3245289.jpg": [
-   1790941233,
-   1765233,
-   "images/web/projekte/04 Neubau, MFH, St\u00e4fa/M3245289.jpg"
-  ],
-  "images/gallery/projekte/04 Neubau, MFH, St\u00e4fa/M3245295.jpg": [
-   1790941233,
-   2689859,
-   "images/web/projekte/04 Neubau, MFH, St\u00e4fa/M3245295.jpg"
   ],
   "images/gallery/projekte/04 Neubau, MFH, St\u00e4fa/M3245300.jpg": [
    1790941233,
@@ -381,30 +236,15 @@
    787254,
    "images/web/projekte/05 Neubau, EFH, Ermenswil/0.jpg"
   ],
-  "images/gallery/projekte/05 Neubau, EFH, Ermenswil/M3245468.jpg": [
-   1790941233,
-   3184445,
-   "images/web/projekte/05 Neubau, EFH, Ermenswil/M3245468.jpg"
-  ],
   "images/gallery/projekte/05 Neubau, EFH, Ermenswil/M3245470.jpg": [
    1790941233,
    2945538,
    "images/web/projekte/05 Neubau, EFH, Ermenswil/M3245470.jpg"
   ],
-  "images/gallery/projekte/05 Neubau, EFH, Ermenswil/M3245473.jpg": [
-   1790941233,
-   3052422,
-   "images/web/projekte/05 Neubau, EFH, Ermenswil/M3245473.jpg"
-  ],
   "images/gallery/projekte/05 Neubau, EFH, Ermenswil/M3245477.jpg": [
-   1790941233,
-   3578119,
+   1798040943,
+   2028432,
    "images/web/projekte/05 Neubau, EFH, Ermenswil/M3245477.jpg"
-  ],
-  "images/gallery/projekte/05 Neubau, EFH, Ermenswil/M3245481.jpg": [
-   1790941233,
-   3364631,
-   "images/web/projekte/05 Neubau, EFH, Ermenswil/M3245481.jpg"
   ],
   "images/gallery/projekte/05 Neubau, EFH, Ermenswil/M3245484.jpg": [
    1790941233,
@@ -416,11 +256,6 @@
    3502848,
    "images/web/projekte/05 Neubau, EFH, Ermenswil/M3245496.jpg"
   ],
-  "images/gallery/projekte/05 Neubau, EFH, Ermenswil/M3245506.jpg": [
-   1790941233,
-   3630833,
-   "images/web/projekte/05 Neubau, EFH, Ermenswil/M3245506.jpg"
-  ],
   "images/gallery/projekte/05 Neubau, EFH, Ermenswil/M3245537.jpg": [
    1790941233,
    3317856,
@@ -430,11 +265,6 @@
    1790941233,
    3858631,
    "images/web/projekte/05 Neubau, EFH, Ermenswil/M3245548.jpg"
-  ],
-  "images/gallery/projekte/05 Neubau, EFH, Ermenswil/M3245562.jpg": [
-   1790941233,
-   4128877,
-   "images/web/projekte/05 Neubau, EFH, Ermenswil/M3245562.jpg"
   ],
   "images/gallery/projekte/05 Neubau, EFH, Ermenswil/M3245578.jpg": [
    1790941233,
@@ -455,11 +285,6 @@
    1790941233,
    3283760,
    "images/web/projekte/05 Neubau, EFH, Ermenswil/M3245599.jpg"
-  ],
-  "images/gallery/projekte/05 Neubau, EFH, Ermenswil/M3245607.jpg": [
-   1790941233,
-   3600422,
-   "images/web/projekte/05 Neubau, EFH, Ermenswil/M3245607.jpg"
   ],
   "images/gallery/projekte/06 Neubau, EFH, Zollikerberg/0.jpeg": [
    1796841235,
@@ -511,11 +336,6 @@
    2818989,
    "images/web/projekte/06 Neubau, EFH, Zollikerberg/M3244711.jpg"
   ],
-  "images/gallery/projekte/06 Neubau, EFH, Zollikerberg/M3244720.jpg": [
-   1790941233,
-   2858523,
-   "images/web/projekte/06 Neubau, EFH, Zollikerberg/M3244720.jpg"
-  ],
   "images/gallery/projekte/06 Neubau, EFH, Zollikerberg/M3244730.jpg": [
    1790941233,
    2060774,
@@ -530,11 +350,6 @@
    1790941233,
    2708955,
    "images/web/projekte/06 Neubau, EFH, Zollikerberg/M3244776.jpg"
-  ],
-  "images/gallery/projekte/06 Neubau, EFH, Zollikerberg/M3244777.jpg": [
-   1790941233,
-   3340369,
-   "images/web/projekte/06 Neubau, EFH, Zollikerberg/M3244777.jpg"
   ],
   "images/gallery/projekte/06 Neubau, EFH, Zollikerberg/M3244778.jpg": [
    1790941233,

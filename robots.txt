@@ -1,0 +1,8 @@
+# bauart 123 AG - https://www.bauart123.ch/
+# Suchmaschinen und KI-Assistenten duerfen die Seite lesen.
+User-agent: *
+Allow: /
+# Originalfotos und Rohlieferungen gehoeren nicht in den Index.
+Disallow: /images/gallery/
+
+Sitemap: https://www.bauart123.ch/sitemap.xml

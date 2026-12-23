@@ -9,6 +9,10 @@ Ablauf
 2. Jedes Bild darin wird verkleinert und als JPEG nach images/web/projekte/ gelegt.
 3. Die Team-Fotos aus images/gallery/team/ landen in images/web/team/.
 4. Die Website laedt ausschliesslich aus images/web/.
+5. Die Projektliste wird zusaetzlich als Text in index.html (fuer Besucher und
+   Crawler ohne JavaScript) und in llms.txt (fuer KI-Assistenten) nachgefuehrt,
+   und images/og.jpg (Vorschaubild beim Teilen) wird aus dem ersten Titelbild
+   erzeugt.
 
 WICHTIG
 -------
@@ -57,7 +61,7 @@ IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".webp", ".tif", ".tiff", "
 
 # Laengste Bildkante in Pixeln und JPEG-Qualitaet.
 # Projektbilder werden in der Lightbox gross gezeigt, Team-Fotos nur klein.
-PROJEKT_MAX_EDGE, PROJEKT_QUALITY = 2400, 80
+PROJEKT_MAX_EDGE, PROJEKT_QUALITY = 1600, 80
 TEAM_MAX_EDGE, TEAM_QUALITY = 1600, 80
 # Das Logo bleibt PNG (es braucht den transparenten Hintergrund), wird aber
 # verkleinert und auf wenige Farben reduziert - es ist ohnehin einfarbig.
@@ -273,6 +277,64 @@ class Builder:
         )
 
 
+# ------------------------------------------------- Text fuer Suchmaschinen und KI
+
+INDEX_HTML = ROOT / "index.html"
+LLMS_TXT = ROOT / "llms.txt"
+OG_IMAGE = ROOT / "images" / "og.jpg"
+OG_SIZE = (1200, 630)
+
+
+def replace_between(path, start, end, body):
+    """Ersetzt in einer Datei den Text zwischen zwei Marken. Aendert nichts,
+    wenn die Datei oder die Marken fehlen oder der Inhalt schon stimmt."""
+    if not path.is_file():
+        return False
+    text = path.read_text(encoding="utf-8")
+    a, b = text.find(start), text.find(end)
+    if a < 0 or b < a:
+        return False
+    new = text[:a + len(start)] + body + text[b:]
+    if new == text:
+        return False
+    path.write_text(new, encoding="utf-8")
+    return True
+
+
+def update_static(projects):
+    """Projektliste als Text nachfuehren: Die Kacheln entstehen erst per
+    JavaScript, viele Crawler (vor allem die von KI-Assistenten) fuehren aber
+    keines aus und saehen sonst kein einziges Projekt."""
+    esc = lambda t: t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    tabs = "\t" * 8
+    items = "".join(f"{tabs}\t\t<li>{esc(p['title'])}</li>\n" for p in projects)
+    html = (f"\n{tabs}<noscript>\n{tabs}\t<ul class=\"pj-liste\">\n{items}"
+            f"{tabs}\t</ul>\n{tabs}</noscript>\n{tabs}")
+    changed = []
+    if replace_between(INDEX_HTML, "<!-- PROJEKTE:START -->", "<!-- PROJEKTE:END -->", html):
+        changed.append(INDEX_HTML.name)
+
+    md = "\n" + "".join(f"- {p['title']}\n" for p in projects)
+    if replace_between(LLMS_TXT, "<!-- PROJEKTE:START -->", "<!-- PROJEKTE:END -->", md):
+        changed.append(LLMS_TXT.name)
+    return changed
+
+
+def update_og_image(projects):
+    """Vorschaubild fuer geteilte Links: erstes Titelbild, auf 1200 x 630 beschnitten."""
+    if not HAVE_PIL or not projects:
+        return False
+    src = ROOT / projects[0]["images"][0]
+    if not src.is_file():
+        return False
+    if OG_IMAGE.is_file() and OG_IMAGE.stat().st_mtime >= src.stat().st_mtime:
+        return False
+    with Image.open(src) as im:
+        im = ImageOps.fit(im.convert("RGB"), OG_SIZE, Image.Resampling.LANCZOS)
+        im.save(OG_IMAGE, "JPEG", quality=82, optimize=True, progressive=True)
+    return True
+
+
 def main():
     force = "--force" in sys.argv
     print(f"Lese {PROJEKTE_SRC.relative_to(ROOT)}/ ...")
@@ -299,6 +361,9 @@ def main():
         encoding="utf-8",
     )
 
+    static = update_static(projects)
+    og = update_og_image(projects)
+
     saved = b.src_bytes - b.out_bytes
     pct = (saved / b.src_bytes * 100) if b.src_bytes else 0
     print()
@@ -306,6 +371,10 @@ def main():
     print(f"Bilder: {b.made} neu erzeugt, {b.kept} unveraendert"
           + (f", {removed} veraltete geloescht" if removed else ""))
     print(f"Original {human(b.src_bytes)}  ->  Web {human(b.out_bytes)}   ({pct:.0f} % kleiner)")
+    if static:
+        print("Projektliste nachgefuehrt in: " + ", ".join(static))
+    if og:
+        print(f"Vorschaubild neu: {OG_IMAGE.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

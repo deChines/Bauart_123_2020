@@ -164,6 +164,15 @@ body:after {
 	background-color: #fff;
 }
 
+/* Das Logo ist die Hauptueberschrift der Seite (h1, fuer Suchmaschinen und
+   Screenreader). Das h1 selbst soll am Layout nichts aendern. */
+.panel.banner .start .logo-titel {
+	margin: 0;
+	padding: 0;
+	font: inherit;
+	letter-spacing: inherit;
+}
+
 .panel.banner .start .logo {
 	width: 66%;
 	height: auto; /* main.css setzt 180px fest; Hoehe folgt sonst nicht der Breite und das Logo verzerrt */

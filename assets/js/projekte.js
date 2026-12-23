@@ -28,6 +28,50 @@
 		return div.innerHTML;
 	}
 
+	/* ---------- Bildschutz: Bilder als Blob laden ----------
+
+	   Die Bilder werden per fetch geholt und als blob:-Adresse eingesetzt.
+	   Im Elemente-Inspektor steht dann keine Dateiadresse am Bild, und
+	   "Bild in neuem Tab oeffnen" oder "Bildadresse kopieren" fuehren ins
+	   Leere. Zusammen mit dem gesperrten Rechtsklick (bildschutz.js) ist das
+	   eine Huerde, kein Tresor: was der Browser anzeigt, hat er geladen.
+
+	   Faellt auf die normale Adresse zurueck, wenn fetch nicht geht - etwa
+	   wenn index.html direkt als Datei geoeffnet wird (file://). */
+
+	var blobs = {},     // Pfad -> blob:-Adresse
+		pending = {};   // Pfad -> laufendes Promise
+
+	var canBlob = !!(window.fetch && window.URL && URL.createObjectURL) &&
+		location.protocol !== 'file:';
+
+	function fetchImage(path) {
+		if (blobs[path]) return Promise.resolve(blobs[path]);
+		if (pending[path]) return pending[path];
+		var direct = encodeURI(path);
+		if (!canBlob) return Promise.resolve(direct);
+		pending[path] = fetch(direct)
+			.then(function (r) {
+				if (!r.ok) throw new Error(r.status);
+				return r.blob();
+			})
+			.then(function (b) {
+				blobs[path] = URL.createObjectURL(b);
+				return blobs[path];
+			})
+			.catch(function () { return direct; })
+			.then(function (src) { delete pending[path]; return src; });
+		return pending[path];
+	}
+
+	// Setzt das Bild, sofern in der Zwischenzeit kein anderes gewuenscht wurde.
+	function setImage(el, path) {
+		el.setAttribute('data-pj', path);
+		fetchImage(path).then(function (src) {
+			if (el.getAttribute('data-pj') === path) el.src = src;
+		});
+	}
+
 	/* ---------- Kacheln ---------- */
 
 	projects.forEach(function (project, index) {
@@ -37,12 +81,15 @@
 			container.appendChild(spacer);
 		}
 
+		// Bewusst ohne href: sonst liesse sich das Bild als Link oeffnen/speichern.
 		var tile = document.createElement('a');
-		tile.href = encodeURI(project.images[0]);
 		tile.className = 'image filtered span-4 pj-tile';
 		tile.setAttribute('data-position', 'center');
+		tile.setAttribute('role', 'button');
+		tile.setAttribute('tabindex', '0');
+		tile.setAttribute('data-cover', project.images[0]);
 		tile.innerHTML =
-			'<img src="' + encodeURI(project.images[0]) + '" alt="' + esc(project.title) + '" loading="lazy" decoding="async" />' +
+			'<img alt="' + esc(project.title) + '" decoding="async" draggable="false" />' +
 			'<span class="pj-tile-title">' + esc(project.title) +
 			'<small>' + project.images.length + ' Bilder</small></span>';
 
@@ -54,8 +101,41 @@
 			openLightbox(index, 0);
 		});
 
+		// Ohne href ist die Kachel kein Link mehr: Enter und Leertaste selbst bedienen.
+		tile.addEventListener('keydown', function (event) {
+			if (event.key !== 'Enter' && event.key !== ' ') return;
+			event.preventDefault();
+			event.stopPropagation();
+			openLightbox(index, 0);
+		});
+
 		container.appendChild(tile);
 	});
+
+	/* ---------- Titelbilder erst laden, wenn sie in die Naehe kommen ---------- */
+
+	(function () {
+		var tiles = Array.prototype.slice.call(container.querySelectorAll('.pj-tile'));
+
+		function load(tile) {
+			setImage(tile.querySelector('img'), tile.getAttribute('data-cover'));
+		}
+
+		if (!('IntersectionObserver' in window)) {
+			tiles.forEach(load);
+			return;
+		}
+
+		var observer = new IntersectionObserver(function (entries) {
+			entries.forEach(function (e) {
+				if (!e.isIntersecting) return;
+				observer.unobserve(e.target);
+				load(e.target);
+			});
+		}, { rootMargin: '400px 1200px' });   // seitwaerts grosszuegig: dort wird gescrollt
+
+		tiles.forEach(function (t) { observer.observe(t); });
+	})();
 
 	/* ---------- Aufdecken: einmaliger Zoom beim ersten Sichtbarwerden ---------- */
 
@@ -68,7 +148,7 @@
 		function reveal(tile) {
 			if (tile.classList.contains('pj-seen')) return;
 			var img = tile.querySelector('img');
-			if (img && !img.complete) {
+			if (img && !img.naturalWidth) {   // noch nicht geladen (img.complete waere ohne src schon wahr)
 				img.addEventListener('load', function () { tile.classList.add('pj-seen'); }, { once: true });
 				img.addEventListener('error', function () { tile.classList.add('pj-seen'); }, { once: true });
 				return;
@@ -147,11 +227,12 @@
 	box.innerHTML =
 		// Gleiche Bausteine wie das Template-Modal (Team-Portraits): .exit für das
 		// Schliessen-Kreuz, .button.circle.icon für Vor/Zurück.
-		'<div class="pj-lb-stage"><img alt="" /></div>' +
+		'<div class="pj-lb-stage"><img alt="" draggable="false" /></div>' +
 		'<div class="pj-lb-close exit" role="button" aria-label="Schliessen"></div>' +
 		'<div class="pj-lb-btn pj-lb-prev button circle icon solid fa-angle-left" role="button">Zurück</div>' +
 		'<div class="pj-lb-btn pj-lb-next button circle icon solid fa-angle-right" role="button">Weiter</div>' +
-		'<div class="pj-lb-caption"><span class="pj-lb-title"></span><span class="pj-lb-counter"></span></div>';
+		'<div class="pj-lb-caption"><span class="pj-lb-title"></span><span class="pj-lb-counter"></span>' +
+		'<span class="pj-lb-copy">© bauart 123 AG</span></div>';
 	document.body.appendChild(box);
 
 	var img = box.querySelector('img'),
@@ -170,8 +251,7 @@
 	}
 
 	function preload(path) {
-		var i = new Image();
-		i.src = encodeURI(path);
+		fetchImage(path);
 	}
 
 	function show(imageIndex) {
@@ -179,7 +259,7 @@
 		current.image = (imageIndex + list.length) % list.length;
 
 		box.classList.remove('is-loaded');
-		img.src = encodeURI(list[current.image]);
+		setImage(img, list[current.image]);
 		titleEl.textContent = projects[current.project].title;
 		counterEl.textContent = (current.image + 1) + ' / ' + list.length;
 
@@ -207,7 +287,10 @@
 		box.classList.remove('is-visible', 'is-loaded');
 		document.body.classList.remove('pj-lightbox-open');
 		setTimeout(function () {
-			if (!isOpen) img.src = '';
+			if (!isOpen) {
+				img.removeAttribute('data-pj');
+				img.removeAttribute('src');
+			}
 		}, 400);
 	}
 

@@ -7,6 +7,39 @@
 	keine negative Laufweite.
 */
 
+/* ------------------------------------------------------------------
+   Kein Dunkelmodus
+
+   Die Seite kennt nur die helle Gestaltung. Manche Browser faerben Seiten
+   im Dunkelmodus selbststaendig um (weisse Flaechen dunkel, Schrift hell);
+   das gepunktete Muster ist aber ein Bild und bleibt hell, die Schrift
+   darauf wird unlesbar. "only light" meldet die Seite davon ab. Zusaetzlich
+   stehen Hintergrund und Schriftfarbe ausdruecklich da, damit nichts von
+   den Vorgaben des Browsers abhaengt. Siehe auch die meta-Angaben im Kopf
+   von index.html.
+   ------------------------------------------------------------------ */
+
+:root {
+	color-scheme: only light;
+}
+
+html {
+	background-color: #f3f2ee;   /* Papierton des Untergrunds */
+}
+
+body {
+	color: #000;   /* wie bisher (Browser-Vorgabe), jetzt ausdruecklich */
+}
+
+@media (prefers-color-scheme: dark) {
+
+	/* Ausdruecklich dieselben Farben wie im Hellen. */
+	html { background-color: #f3f2ee; }
+	body { color: #000; }
+
+}
+
+
 h1, h2, h3, h4, h5, h6 {
 	font-family: "michroma", "daxbold", sans-serif;
 	font-weight: 400;      /* Michroma hat nur einen Schnitt */
@@ -64,6 +97,17 @@ a:hover {
 /* Kontaktdaten im Kontakt-Panel */
 .kontakt-daten {
 	line-height: 1.9;
+}
+
+/* Urheberrechtshinweis unter den Kontaktdaten: klein und zurueckhaltend,
+   aber lesbar (5:1 auf Weiss). */
+.copyright {
+	display: block;
+	margin-top: 2.5rem;
+	max-width: 20rem;
+	font-size: 0.75rem;
+	line-height: 1.5;
+	color: #6f6c68;
 }
 
 /* ------------------------------------------------------------------

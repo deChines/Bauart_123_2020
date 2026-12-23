@@ -1,0 +1,50 @@
+# bauart 123 AG
+
+> Architekturbüro in Rüti ZH (Schweiz). Seit 2002 begleitet die bauart 123 AG Bauherrschaften bei Neubau, Umbau und Sanierung, von der ersten Idee bis zur Schlüsselübergabe.
+
+Diese Datei fasst die Website https://www.bauart123.ch/ für KI-Assistenten zusammen. Sie enthält nur Angaben, die auch auf der Website stehen.
+
+## Über uns
+
+Architektur bedeutet für die bauart 123 AG mehr als das Entwerfen von Gebäuden: präzise Planung, individuell abgestimmte Gestaltung, hohe Ausführungsqualität sowie wirtschaftliche und nachhaltige Lösungen. Die Zusammenarbeit beruht auf Ehrlichkeit, Vertrauen, Respekt und finanzieller Integrität.
+
+## Leistungen
+
+Der Einstieg richtet sich nach der Ausgangslage der Bauherrschaft:
+
+- **Erstgespräch und Standortsuche** (Idee, aber noch kein Grundstück): Bedürfnisse, Budget und Wohnort klären, Unterstützung bei der Suche und Beurteilung von Grundstücken. Erster Schritt: ein unverbindliches Gespräch in Rüti. SIA-Phase 1, Strategische Planung.
+- **Machbarkeit prüfen** (Grundstück vorhanden): Klären, was die Bauvorschriften erlauben, mit erster Einschätzung zu Volumen, Möglichkeiten und Kostenrahmen. Erster Schritt: eine gemeinsame Begehung vor Ort. SIA-Phase 2, Vorstudien.
+- **Bestand begutachten** (Haus umbauen, sanieren oder erweitern): Gebäude besichtigen, Zustand erfassen, bauliche und bewilligungsrechtliche Möglichkeiten aufzeigen. Erster Schritt: eine Besichtigung vor Ort. SIA-Phasen 1 und 2.
+- **Unterlagen besprechen** (Skizzen, Bilder oder Pläne vorhanden): Unterlagen gemeinsam ansehen, Standort bestimmen, danach Vorprojekt, Baueingabe oder Ausschreibung und Bauleitung. SIA-Phasen 3 bis 5.
+- **Beratung nach Aufwand**: zum Beispiel vor dem Kauf einer Liegenschaft, für eine Kostenschätzung oder als Zweitmeinung. Abgerechnet werden nur die beanspruchten Stunden.
+
+## Projekte
+
+Auf der Website mit Fotos gezeigt (EFH = Einfamilienhaus, MFH = Mehrfamilienhaus):
+
+<!-- PROJEKTE:START -->
+- Neubau, EFH, Stäfa
+- EFH, Meilen
+- Umbau, Herrliberg
+- Neubau, MFH, Stäfa
+- Neubau, EFH, Ermenswil
+- Neubau, EFH, Zollikerberg
+<!-- PROJEKTE:END -->
+
+## Team
+
+- Simon Dinello, Dipl. Arch. HTL, Gründer
+- Pius Zumbühl, Dipl. Arch. HTL, Gründer
+- Tanischa Büsser, Lernende
+- Mischa Friedli, Lernender
+
+## Kontakt
+
+- Adresse: bauart 123 AG, Werner-Weber-Strasse 11, 8630 Rüti ZH, Schweiz
+- Telefon: +41 55 250 70 88
+- E-Mail: arch@bauart123.ch
+- Website: https://www.bauart123.ch/
+
+## Urheberrecht
+
+Alle Texte und Bilder der Website sind urheberrechtlich geschützt (© bauart 123 AG). Die Fotos dürfen nicht ohne Zustimmung weiterverwendet werden.
