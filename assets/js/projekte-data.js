@@ -7,10 +7,9 @@ window.PROJEKTE = [
     "images": [
       "images/web/projekte/01 Neubau, EFH, Stäfa/0_M3245306.jpg",
       "images/web/projekte/01 Neubau, EFH, Stäfa/Etzelstrasse 2.jpg",
-      "images/web/projekte/01 Neubau, EFH, Stäfa/Etzelstrasse 4-1.jpg",
-      "images/web/projekte/01 Neubau, EFH, Stäfa/Etzelstrasse 4.jpg",
       "images/web/projekte/01 Neubau, EFH, Stäfa/M3245308.jpg",
       "images/web/projekte/01 Neubau, EFH, Stäfa/M3245310.jpg",
+      "images/web/projekte/01 Neubau, EFH, Stäfa/M3245311.jpg",
       "images/web/projekte/01 Neubau, EFH, Stäfa/M3245313.jpg",
       "images/web/projekte/01 Neubau, EFH, Stäfa/M3245320.jpg",
       "images/web/projekte/01 Neubau, EFH, Stäfa/M3245344.jpg"

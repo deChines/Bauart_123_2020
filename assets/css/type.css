@@ -8,15 +8,18 @@
 */
 
 /* ------------------------------------------------------------------
-   Kein Dunkelmodus
+   Dunkelmodus: nur der Untergrund wechselt
 
-   Die Seite kennt nur die helle Gestaltung. Manche Browser faerben Seiten
-   im Dunkelmodus selbststaendig um (weisse Flaechen dunkel, Schrift hell);
-   das gepunktete Muster ist aber ein Bild und bleibt hell, die Schrift
-   darauf wird unlesbar. "only light" meldet die Seite davon ab. Zusaetzlich
-   stehen Hintergrund und Schriftfarbe ausdruecklich da, damit nichts von
-   den Vorgaben des Browsers abhaengt. Siehe auch die meta-Angaben im Kopf
-   von index.html.
+   Die Broschuere selbst kennt nur die helle Gestaltung. Manche Browser
+   faerben Seiten im Dunkelmodus selbststaendig um (weisse Flaechen dunkel,
+   Schrift hell); das gepunktete Muster ist aber ein Bild und bleibt hell,
+   die Schrift darauf wird unlesbar. "only light" meldet die Seite davon ab.
+   Zusaetzlich stehen Hintergrund und Schriftfarbe ausdruecklich da, damit
+   nichts von den Vorgaben des Browsers abhaengt. Siehe auch die
+   meta-Angaben im Kopf von index.html.
+
+   Bewusst gestaltet ist dagegen der Untergrund hinter der Broschuere: im
+   Dunkelmodus liegt sie auf Anthrazit (siehe untergrund.css).
    ------------------------------------------------------------------ */
 
 :root {
@@ -33,9 +36,8 @@ body {
 
 @media (prefers-color-scheme: dark) {
 
-	/* Ausdruecklich dieselben Farben wie im Hellen. */
-	html { background-color: #f2f2f2; }
-	body { color: #000; }
+	html { background-color: #2b2b2b; }   /* Anthrazit des dunklen Untergrunds */
+	body { color: #000; }                 /* Schrift in der Broschuere bleibt dunkel */
 
 }
 

@@ -1,0 +1,26 @@
+# Schutz fuer den Webserver (Apache)
+#
+# Der Hoster holt das ganze Git-Repository in den Webordner. Besucher sollen
+# davon nur die Webseite sehen: Git-Daten, Werkzeuge und Originalbilder
+# antworten mit "nicht gefunden" (404), als gaebe es sie nicht.
+#
+# Die Regeln vergleichen nur das Ende der Adresse und gelten deshalb auch,
+# wenn die Seite in einem Unterordner liegt (z. B. eine Testinstanz unter
+# /test/). Auf GitHub Pages wird diese Datei nicht verwendet.
+
+<IfModule mod_alias.c>
+	# Git-Ordner und Git-Dateien (.git/, .gitignore, .gitattributes)
+	RedirectMatch 404 /\.git
+
+	# Diese Datei selbst (die meisten Hoster sperren sie ohnehin)
+	RedirectMatch 404 /\.ht
+
+	# Werkzeuge und Notizen, die nur lokal gebraucht werden
+	RedirectMatch 404 /(update_projekte\.py|start\.command|README\.txt)$
+
+	# Originalbilder: auf der Seite stehen nur die Fassungen aus images/web/
+	RedirectMatch 404 /images/gallery/
+
+	# Liste der Bildfassungen, die update_projekte.py fuehrt
+	RedirectMatch 404 /images/web/\.manifest\.json$
+</IfModule>

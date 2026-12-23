@@ -175,24 +175,17 @@
 
 	function onWheel(e) { e.preventDefault(); e.stopPropagation(); open(); }
 	function onTouchMove(e) { e.preventDefault(); e.stopPropagation(); open(); }
-	// Die Leiste mit den Varianten (varianten.js) bleibt bedienbar, ohne dass
-	// die Broschuere aufklappt: so laesst sich die Karte auf jedem Untergrund ansehen.
-	function isTool(e) { return !!(e.target && e.target.closest && e.target.closest('.varianten')); }
-
 	function onKey(e) {
-		if (isTool(e)) return;
 		if (scrollKeys[e.key]) e.preventDefault();
 		e.stopPropagation();
 		open();
 	}
 	function onPointer(e) {
-		if (isTool(e)) return;
 		// Kein preventDefault: Links (z.B. mailto) sollen weiter funktionieren.
 		e.stopPropagation();
 		if (state === 'card') open();
 	}
 	function onClick(e) {
-		if (isTool(e)) return;
 		var a = e.target.closest && e.target.closest('a[href^="#"]');
 		if (a) {
 			e.preventDefault(); // "Next"-Pfeil: erst aufklappen, nicht sofort scrollen
