@@ -10,3 +10,8 @@ wetransfer*.zip
 
 # Temporaere Team-Bilder (Originale liegen in images/gallery/team/)
 images/temp team fotos/
+
+# Hochladen auf den Webserver (deploy.py): Zugang und Stand bleiben lokal
+.deploy.conf
+.deploy-state.json
+__pycache__/
